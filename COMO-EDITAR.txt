@@ -1,0 +1,16 @@
+CÓMO EDITAR TU PÁGINA
+=====================
+1. Abre index.html con cualquier editor de texto (Bloc de notas, VS Code).
+2. Busca la sección "ZONA EDITABLE" dentro de <script>. Ahí están:
+   - CONTACT: tu WhatsApp, correo, Instagram y TikTok.
+   - PACKAGES: nombres, precios, días de entrega, qué incluye y los extras de cada paquete.
+   - MONTHLY: los planes mensuales (precio anterior "was" y precio con descuento "now").
+   - REELS, CAROUSELS, DESIGN: los trabajos del portafolio.
+   - STATS, TOOLS, STEPS, FAQ: cifras, herramientas, proceso y preguntas frecuentes.
+3. Para agregar un trabajo nuevo:
+   - Imagen: guárdala en assets/img (ej. mi_post.webp) y añade una línea en DESIGN:
+     ["mi_post","Título del trabajo","Nombre del cliente"],
+   - Video: guárdalo en assets/vid (ej. reel4.mp4) con una portada en assets/img/poster_reel4.webp
+     y añade en REELS: {v:"reel4",t:"Título",s:"Reel · descripción"},
+4. Guarda y abre index.html en el navegador para ver el resultado.
+   Para publicarlo en internet sube la carpeta completa (index.html + assets) a Netlify, GitHub Pages o tu hosting.
