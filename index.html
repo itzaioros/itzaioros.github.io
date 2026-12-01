@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leonardo Muñoz · Editor de Video</title>
-<meta name="description" content="Edición de Reels, TikTok y YouTube Shorts de alta retención. Paquetes, planes mensuales y portafolio de Leonardo Muñoz.">
+<meta name="description" content="Edición de Reels, TikTok y YouTube Shorts de alta retención · High-retention Reels, TikTok and Shorts editing · Leonardo Muñoz">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,7 +59,8 @@ nav.solid{background:rgba(11,11,16,.78);backdrop-filter:blur(14px);border-color:
 .links a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s}
 .links a:hover{color:var(--ink)}.links a:hover::after{transform:scaleX(1)}
 nav .btn{min-height:42px;padding:0 16px}
-@media(max-width:900px){.links{display:none}nav .btn{margin-left:auto}}
+@media(max-width:900px){.links{display:none}.lang{margin-left:auto}}
+@media(max-width:560px){nav .btn{display:none}.brand{font-size:15px}}
 
 /* hero */
 .hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:40px;padding:110px max(5vw,16px) 60px;position:relative;overflow:hidden;background:radial-gradient(60% 70% at 78% 45%,#3a1a78 0%,#1d1038 38%,var(--bg) 72%)}
@@ -307,6 +308,51 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 #toast{position:fixed;left:50%;bottom:24px;z-index:95;transform:translate(-50%,calc(100% + 60px));visibility:hidden;background:var(--violet);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;box-shadow:var(--glow);transition:transform .4s cubic-bezier(.2,.8,.2,1);max-width:92vw}
 #toast.on{transform:translate(-50%,0);visibility:visible}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#intro{display:none}}
+
+/* language switch */
+.lang{position:relative;display:flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgba(21,16,33,.75);flex:none}
+.lang button{position:relative;z-index:1;border:0;background:none;width:42px;height:36px;border-radius:999px;font-weight:800;font-size:13px;color:var(--muted);transition:color .3s,transform .2s}
+.lang button:hover{color:var(--ink);transform:translateY(-1px)}
+.lang button[aria-pressed=true]{color:#fff}
+.lang i{position:absolute;top:3px;left:3px;width:42px;height:36px;border-radius:999px;background:var(--violet);box-shadow:var(--glow);transition:transform .45s cubic-bezier(.3,1.4,.5,1);transform:translateX(calc(var(--i,0) * 42px))}
+.swapping .sw{animation:langIn .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes langIn{from{opacity:0;filter:blur(8px);transform:translateY(8px)}}
+
+/* consultation block */
+.plan{cursor:default}
+.consult{position:relative;margin-top:40px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center;padding:clamp(24px,4vw,44px);border-radius:26px;border:1px solid var(--violet);background:radial-gradient(80% 120% at 100% 0%,rgba(123,63,242,.35),transparent 60%),var(--panel);box-shadow:var(--glow);overflow:hidden}
+.consult::after{content:"";position:absolute;height:3px;width:40%;top:0;left:-40%;background:linear-gradient(90deg,transparent,var(--red),transparent);box-shadow:0 0 14px var(--red);animation:sweep 4s linear infinite}
+@keyframes sweep{to{left:100%}}
+.consult h3{font-size:clamp(26px,3.2vw,38px);margin:14px 0 10px;text-shadow:var(--glow)}
+.consult p{color:#d4cde6;margin:0 0 16px;max-width:56ch}
+.alist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.alist li{position:relative;padding-left:30px}
+.alist li::before{content:"✓";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--violet);color:#fff;font-size:12px;display:grid;place-items:center}
+.cbox{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.cbox .btn{width:100%;justify-content:center;min-height:54px;font-size:17px}
+.cbox small{color:var(--muted);font-size:13px}
+.ring{width:120px;height:120px;border-radius:50%;display:grid;place-content:center;text-align:center;border:3px solid var(--violet2);box-shadow:var(--glow),inset 0 0 20px rgba(123,63,242,.35);position:relative;animation:breathe 3s ease-in-out infinite}
+.ring::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid transparent;border-top-color:var(--red);animation:spin 3.5s linear infinite}
+.ring b{font-size:44px;line-height:1}.ring small{color:var(--lav);font-weight:700}
+@keyframes breathe{50%{transform:scale(1.05)}}
+.pex{border-top:1px solid var(--line);margin:-6px 0 16px}
+.pex summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-weight:700;font-size:15px;color:var(--lav)}
+.pex summary::-webkit-details-marker{display:none}
+.pex summary i{width:10px;height:10px;border-right:2px solid var(--lav);border-bottom:2px solid var(--lav);transform:rotate(45deg);transition:transform .3s}
+.pex[open] summary i{transform:rotate(-135deg)}
+.pex ul{list-style:none;margin:0;padding:0;animation:fadeUp .35s both}
+.pex li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px;color:var(--muted)}
+.pex li span:last-child{color:var(--ink);font-weight:700;white-space:nowrap}
+.pex em{font-style:normal;color:var(--lav);font-size:12px}
+.big a.bookbig{background:var(--violet);border-color:var(--violet);box-shadow:var(--glow)}
+.big a.bookbig small{color:#efe8ff}
+@media(max-width:800px){.consult{grid-template-columns:minmax(0,1fr)}}
+.csoc{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.csoc a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:rgba(11,11,16,.5);text-decoration:none;font-weight:700;transition:all .25s}
+.csoc a svg{width:22px;height:22px;transition:transform .3s}
+.csoc a:hover{border-color:var(--violet);background:var(--violet);box-shadow:var(--glow);transform:translateY(-3px)}
+.csoc a:hover svg{transform:scale(1.15) rotate(-8deg)}
+.plan .feat{margin-bottom:6px}.pex{margin:0}
 </style>
 </head>
 <body>
@@ -314,36 +360,37 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 <div id="cursorGlow"></div>
 
 <nav id="nav">
-  <a class="brand" href="#inicio"><img src="assets/img/logo.webp" alt="Logo del arco y la flecha">Leonardo Muñoz</a>
+  <a class="brand" href="#inicio"><img src="assets/img/logo.webp" alt="Logo">Leonardo Muñoz</a>
   <div class="links">
-    <a href="#trabajos">Trabajos</a><a href="#paquetes">Paquetes</a><a href="#mensual">Mensual</a><a href="#sobre-mi">Sobre mí</a><a href="#proceso">Proceso</a><a href="#faq">FAQ</a>
+    <a href="#trabajos" data-i18n="nTrab"></a><a href="#paquetes" data-i18n="nPaq"></a><a href="#mensual" data-i18n="nMens"></a><a href="#sobre-mi" data-i18n="nSobre"></a><a href="#proceso" data-i18n="nProc"></a><a href="#faq" data-i18n="nFaq"></a>
   </div>
-  <a class="btn" href="#paquetes">Cotizar</a>
+  <div class="lang" role="group" aria-label="Idioma / Language"><i></i><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="pt">PT</button></div>
+  <a class="btn" href="#asesoria" data-i18n="cotizar"></a>
 </nav>
 
 <header class="hero" id="inicio">
   <div class="frame"></div>
-  <div class="hero-copy">
-    <span class="tag">Editor de video · Ecuador</span>
-    <h1><span><i>Videos que</i></span><span><i>detienen</i></span><span><i>el scroll.</i></span></h1>
-    <p class="lede serif">apuntando siempre más alto</p>
-    <p class="sub">Edito Reels, TikTok y YouTube Shorts de alta retención para marcas personales, cursos y negocios: cortes con ritmo, subtítulos animados, motion graphics y sonido que engancha desde el primer segundo.</p>
-    <div class="cta"><a class="btn" href="#paquetes">Arma tu paquete →</a><a class="btn ghost" href="#trabajos">Ver trabajos</a></div>
+  <div class="hero-copy sw">
+    <span class="tag" data-i18n="heroTag"></span>
+    <h1><span><i data-i18n="h1a"></i></span><span><i data-i18n="h1b"></i></span><span><i data-i18n="h1c"></i></span></h1>
+    <p class="lede serif" data-i18n="lede"></p>
+    <p class="sub" data-i18n="heroSub"></p>
+    <div class="cta"><a class="btn" href="#asesoria" data-i18n="cta1"></a><a class="btn ghost" href="#trabajos" data-i18n="cta2"></a></div>
     <div class="socials" data-socials></div>
   </div>
   <div class="stage">
     <img class="bow" src="assets/img/logo.webp" alt="">
     <div class="streak"></div>
-    <div class="phone"><video src="assets/vid/reel1.mp4" poster="assets/img/poster_reel1.webp" autoplay muted loop playsinline aria-label="Reel de muestra"></video></div>
-    <div class="chip a"><span class="dot"></span>Reels · TikTok · Shorts<small>formato vertical 9:16</small></div>
-    <div class="chip b">Entrega desde 1 día<small>con entrega express</small></div>
+    <div class="phone"><video src="assets/vid/reel1.mp4" poster="assets/img/poster_reel1.webp" autoplay muted loop playsinline aria-label="Reel"></video></div>
+    <div class="chip a sw"><span class="dot"></span>Reels · TikTok · Shorts<small data-i18n="chipA"></small></div>
+    <div class="chip b sw"><span data-i18n="chipB"></span><small data-i18n="chipBs"></small></div>
     <div class="chip c">Premiere · After Effects<small>Photoshop · Illustrator</small></div>
   </div>
 </header>
 
 <div class="marquee" aria-hidden="true"><div id="mq"></div></div>
 
-<section class="band" id="cifras" style="padding-bottom:0">
+<section class="band sw" id="cifras" style="padding-bottom:0">
   <div class="wrap">
     <div class="stats" id="stats"></div>
     <div class="tools rv" id="tools"></div>
@@ -352,40 +399,35 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 
 <section class="band" id="trabajos">
   <div class="wrap">
-    <div class="head rv">
-      <div><h2>Trabajos</h2><p class="serif">cada frame tiene un porqué</p><div class="dash"></div></div>
-      <div class="railnav" id="railnav"><button aria-label="Anterior" data-dir="-1">←</button><button aria-label="Siguiente" data-dir="1">→</button></div>
+    <div class="head rv sw">
+      <div><h2 data-i18n="trabT"></h2><p class="serif" data-i18n="trabS"></p><div class="dash"></div></div>
+      <div class="railnav" id="railnav"><button aria-label="‹" data-dir="-1">←</button><button aria-label="›" data-dir="1">→</button></div>
     </div>
     <div class="tabs rv" role="tablist" id="tabs"></div>
-    <div id="panels"></div>
+    <div id="panels" class="sw"></div>
   </div>
 </section>
 
 <section class="band pricing" id="paquetes">
   <div class="wrap">
-    <div class="head rv">
-      <div><h2>Paquetes</h2><p class="serif">elige, personaliza y aparta tu orden</p><div class="dash"></div></div>
-      <p class="note" style="max-width:420px">Selecciona un paquete, suma los extras que necesites y envíame la orden por el canal que prefieras.</p>
+    <div class="head rv sw">
+      <div><h2 data-i18n="paqT"></h2><p class="serif" data-i18n="paqS"></p><div class="dash"></div></div>
+      <p class="note" style="max-width:420px" data-i18n="paqNote"></p>
     </div>
-    <div class="plans" id="plans"></div>
-    <div class="builder" id="builder">
-      <div class="box rv">
-        <h3>Extras para <span id="bName"></span></h3>
-        <p>Mejora tu orden. Los extras con +1 día suman tiempo de entrega.</p>
-        <div id="extras"></div>
+    <div class="plans sw" id="plans"></div>
+    <div class="consult rv sw" id="asesoria">
+      <div class="ctext">
+        <span class="tag" data-i18n="aTag"></span>
+        <h3 data-i18n="aT"></h3>
+        <p data-i18n="aP"></p>
+        <ul class="alist"><li data-i18n="a1"></li><li data-i18n="a2"></li><li data-i18n="a3"></li></ul>
       </div>
-      <div class="box sum rv" id="summary">
-        <h3>Tu orden</h3>
-        <div class="qty"><span>Cantidad de paquetes</span><div class="step"><button type="button" id="qMinus" aria-label="Menos">−</button><output id="qty">1</output><button type="button" id="qPlus" aria-label="Más">+</button></div></div>
-        <ul class="lines" id="lines"></ul>
-        <div class="total"><span>Total</span><b id="total">USD 40</b></div>
-        <div class="eta" id="eta"></div>
-        <label class="field"><span>Tu nombre</span><input id="fName" autocomplete="name" placeholder="Ej. Ana Pérez"></label>
-        <label class="field"><span>Marca o negocio</span><input id="fBrand" placeholder="Ej. Café La Esquina"></label>
-        <label class="field"><span>Cuéntame tu idea (opcional)</span><textarea id="fIdea" rows="3" placeholder="Tipo de video, referencias, fecha que necesitas…"></textarea></label>
-        <div class="send"><b>Apartar orden por:</b><div class="channels" id="orderCh"></div></div>
-        <button class="btn ghost copy" type="button" id="copyBtn">Copiar resumen de la orden</button>
-        <p class="fine">En Instagram y TikTok el resumen se copia solo: pégalo en el chat. Correo: <span data-mail></span></p>
+      <div class="cbox">
+        <div class="ring"><b>30</b><small>min</small></div>
+        <strong data-i18n="aFree"></strong>
+        <a class="btn" data-book="gen" href="#" target="_blank" rel="noopener"><span data-i18n="aBtn"></span> →</a>
+        <div class="csoc"><a class="ig" data-prof="instagram" href="#" target="_blank" rel="noopener"></a><a class="tt" data-prof="tiktok" href="#" target="_blank" rel="noopener"></a></div>
+        <small data-i18n="aVia"></small>
       </div>
     </div>
   </div>
@@ -393,222 +435,387 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 
 <section class="band monthly" id="mensual">
   <div class="wrap">
-    <div class="head rv">
-      <div><span class="ribbon">Precio especial por suscripción</span><h2 style="margin-top:16px">Planes mensuales</h2><p class="serif">contenido constante, sin pensar en edición</p><div class="dash"></div></div>
-      <p class="note" style="max-width:420px">Para marcas que publican cada semana. Pagas menos por pieza y tienes un editor fijo que ya conoce tu estilo.</p>
+    <div class="head rv sw">
+      <div><span class="ribbon" data-i18n="ribbon"></span><h2 style="margin-top:16px" data-i18n="mT"></h2><p class="serif" data-i18n="mS"></p><div class="dash"></div></div>
+      <p class="note" style="max-width:420px" data-i18n="mNote"></p>
     </div>
-    <div class="mgrid" id="mgrid"></div>
+    <div class="mgrid sw" id="mgrid"></div>
   </div>
 </section>
 
 <section class="band" id="sobre-mi">
   <div class="wrap about">
-    <div class="portrait rv"><img src="assets/img/leo.webp" alt="Leonardo Muñoz con audífonos, aro de neón violeta"></div>
-    <div class="rv">
-      <span class="tag">Sobre mí</span>
-      <h2 style="margin-top:16px">Hola, soy Leonardo</h2>
-      <p class="serif" style="font-size:26px;margin:8px 0 16px">conóceme un poco</p>
-      <p>Soy ingeniero industrial enfocado en edición de video y creación de contenido visual. Combino precisión técnica y optimización de procesos con diseño creativo para entregar trabajo claro y de calidad, a tiempo.</p>
-      <p>Edito videos para Reels, TikTok y YouTube, creo gráficos en movimiento y anuncios cortos, y diseño para redes sociales: banners, flyers y carruseles. Trabajo de forma autónoma, soy detallista y me enfoco en resultados prácticos.</p>
-      <div class="facts"><span>Ing. Industrial · Universidad Técnica de Manabí, 2024</span><span>Español nativo · Inglés y portugués conversacional</span><span>Proyectos freelance y en equipo</span></div>
+    <div class="portrait rv"><img src="assets/img/leo.webp" alt="Leonardo Muñoz"></div>
+    <div class="rv sw">
+      <span class="tag" data-i18n="sTag"></span>
+      <h2 style="margin-top:16px" data-i18n="sT"></h2>
+      <p class="serif" style="font-size:26px;margin:8px 0 16px" data-i18n="sS"></p>
+      <p data-i18n="sP1"></p>
+      <p data-i18n="sP2"></p>
+      <div class="facts"><span data-i18n="f1"></span><span data-i18n="f2"></span><span data-i18n="f3"></span></div>
     </div>
   </div>
 </section>
 
 <section class="band" id="proceso" style="background:var(--bg2)">
   <div class="wrap">
-    <div class="head rv"><div><h2>Así trabajamos</h2><p class="serif">de la idea al video final</p><div class="dash"></div></div></div>
-    <div class="steps" id="steps"><div class="track"><i></i></div></div>
+    <div class="head rv sw"><div><h2 data-i18n="pT"></h2><p class="serif" data-i18n="pS"></p><div class="dash"></div></div></div>
+    <div class="steps sw" id="steps"><div class="track"><i></i></div></div>
   </div>
 </section>
 
 <section class="band" id="faq">
   <div class="wrap">
-    <div class="head rv"><div><h2>Preguntas frecuentes</h2><p class="serif">lo que suelen preguntarme</p><div class="dash"></div></div></div>
-    <div class="faq rv" id="faqList"></div>
+    <div class="head rv sw"><div><h2 data-i18n="fqT"></h2><p class="serif" data-i18n="fqS"></p><div class="dash"></div></div></div>
+    <div class="faq rv sw" id="faqList"></div>
   </div>
 </section>
 
 <section class="band contact" id="contacto">
-  <div class="wrap rv">
-    <span class="tag">Contacto</span>
-    <h2 style="margin-top:18px">¿Listo para que dejen de scrollear?</h2>
-    <p class="serif" style="font-size:26px;margin:14px 0 0">escríbeme y armamos la mejor opción para tus objetivos</p>
+  <div class="wrap rv sw">
+    <span class="tag" data-i18n="cTag"></span>
+    <h2 style="margin-top:18px" data-i18n="cT"></h2>
+    <p class="serif" style="font-size:26px;margin:14px 0 0" data-i18n="cS"></p>
     <div class="big" id="bigContact"></div>
   </div>
 </section>
 
-<footer><a class="brand" href="#inicio"><img src="assets/img/logo.webp" alt="">Leonardo Muñoz</a><span>Editor de video · Ecuador · © 2026</span><div class="socials" data-socials style="margin:0"></div></footer>
+<footer><a class="brand" href="#inicio"><img src="assets/img/logo.webp" alt="">Leonardo Muñoz</a><span data-i18n="foot"></span><div class="socials" data-socials style="margin:0"></div></footer>
 
-<div id="lb" role="dialog" aria-modal="true" aria-label="Visor"><div class="t" id="lbT"></div><div class="media" id="lbM"></div><button id="lbX" aria-label="Cerrar">✕</button><button id="lbP" aria-label="Anterior">←</button><button id="lbN" aria-label="Siguiente">→</button></div>
+<div id="lb" role="dialog" aria-modal="true"><div class="t" id="lbT"></div><div class="media" id="lbM"></div><button id="lbX" aria-label="✕">✕</button><button id="lbP" aria-label="←">←</button><button id="lbN" aria-label="→">→</button></div>
 <div id="toast" role="status"></div>
 
 <script>
 {
 /* =====================================================================
-   ✏️  ZONA EDITABLE — cambia aquí textos, precios, extras y trabajos.
+   ✏️  ZONA EDITABLE — textos, precios, extras y trabajos.
+   Los textos traducibles van como {es:"…", en:"…", pt:"…"}.
+   Si dejas solo un texto (sin llaves), se usa igual en los 3 idiomas.
    Las imágenes y videos van en assets/img y assets/vid.
    ===================================================================== */
+const DEFAULT_LANG = "es";
+
 const CONTACT = {
-  whatsapp: "593999113954",            // sin + ni espacios
-  email: "leonardomunoz0418@gmail.com",
   instagram: "itz_aioros",
   tiktok: "itz_aioros"
 };
 
 const PACKAGES = [
-  { id:"basic", name:"Básico", kind:"1 Reel / Short · Inicio", price:40, days:2,
-    desc:"1 video vertical de alta retención (hasta 60 s) con cortes limpios, subtítulos, diseño de sonido y branding.",
+  { id:"basic", name:{es:"Básico",en:"Basic",pt:"Básico"}, kind:{es:"1 Reel / Short · Inicio",en:"1 Reel / Short · Starter",pt:"1 Reel / Short · Início"}, price:40, days:2,
+    desc:{es:"1 video vertical de alta retención (hasta 60 s) con cortes limpios, subtítulos, diseño de sonido y branding.",
+          en:"1 high-retention vertical video (up to 60 s) with clean cuts, subtitles, sound design and branding.",
+          pt:"1 vídeo vertical de alta retenção (até 60 s) com cortes limpos, legendas, design de som e branding."},
     feats:{color:true,sound:true,motion:false,subs:true,thumb:false,source:false}, footage:15, runtime:1, revisions:2,
     extras:[
-      {id:"fast",name:"Entrega extra rápida en 1 día",price:25,fastDays:1,desc:"Tu video listo en 24 horas."},
-      {id:"rev",name:"Revisión adicional",price:15,plusDay:1,desc:"Una ronda más de cambios después de la entrega."},
-      {id:"motion",name:"Motion graphics",price:30,plusDay:1,desc:"Capas de efectos especiales: pantallas de app, títulos especiales, green screen."},
-      {id:"thumb",name:"Miniatura incluida",price:15,plusDay:1,desc:"Portada diseñada para tu video."},
-      {id:"source",name:"Incluir archivo fuente",price:35,desc:"El proyecto de edición original para que hagas cambios en el futuro."}
+      {id:"fast",price:25,fastDays:1,name:{es:"Entrega extra rápida en 1 día",en:"Extra-fast 1-day delivery",pt:"Entrega extra rápida em 1 dia"},desc:{es:"Tu video listo en 24 horas.",en:"Your video ready in 24 hours.",pt:"Seu vídeo pronto em 24 horas."}},
+      {id:"rev",price:15,plusDay:1,name:{es:"Revisión adicional",en:"Additional revision",pt:"Revisão adicional"},desc:{es:"Una ronda más de cambios después de la entrega.",en:"One more round of changes after delivery.",pt:"Mais uma rodada de ajustes após a entrega."}},
+      {id:"motion",price:30,plusDay:1,name:{es:"Motion graphics",en:"Motion graphics",pt:"Motion graphics"},desc:{es:"Capas de efectos especiales: pantallas de app, títulos especiales, green screen.",en:"Special effect layers: app screens, special titles, green screen.",pt:"Camadas de efeitos especiais: telas de app, títulos especiais, green screen."}},
+      {id:"thumb",price:15,plusDay:1,name:{es:"Miniatura incluida",en:"Thumbnail included",pt:"Miniatura incluída"},desc:{es:"Portada diseñada para tu video.",en:"A designed cover for your video.",pt:"Capa criada para o seu vídeo."}},
+      {id:"source",price:35,name:{es:"Incluir archivo fuente",en:"Include source file",pt:"Incluir arquivo fonte"},desc:{es:"El proyecto de edición original para que hagas cambios en el futuro.",en:"The original edit project so you can make future changes.",pt:"O projeto de edição original para você fazer alterações no futuro."}}
     ]},
-  { id:"standard", name:"Standard", kind:"3 Reels / Shorts · Crecimiento", price:210, days:4, badge:"Recomendado",
-    desc:"3 videos verticales premium con gráficos en movimiento dinámicos, efectos de sonido, subtítulos estilizados y portada.",
+  { id:"standard", name:"Standard", kind:{es:"3 Reels / Shorts · Crecimiento",en:"3 Reels / Shorts · Growth",pt:"3 Reels / Shorts · Crescimento"}, price:210, days:4, badge:{es:"Recomendado",en:"Recommended",pt:"Recomendado"},
+    desc:{es:"3 videos verticales premium con gráficos en movimiento dinámicos, efectos de sonido, subtítulos estilizados y portada.",
+          en:"3 premium vertical videos with dynamic motion graphics, sound effects, styled subtitles and a cover.",
+          pt:"3 vídeos verticais premium com motion graphics dinâmicos, efeitos sonoros, legendas estilizadas e capa."},
     feats:{color:true,sound:true,motion:true,subs:true,thumb:true,source:false}, footage:30, runtime:1, revisions:2,
     extras:[
-      {id:"fast",name:"Entrega extra rápida en 2 días",price:50,fastDays:2,desc:"Tus 3 videos listos en 2 días."},
-      {id:"rev",name:"Revisión adicional",price:15,plusDay:1,desc:"Una ronda más de cambios después de la entrega."},
-      {id:"source",name:"Incluir archivo fuente",price:35,desc:"El proyecto de edición original para que hagas cambios en el futuro."}
+      {id:"fast",price:50,fastDays:2,name:{es:"Entrega extra rápida en 2 días",en:"Extra-fast 2-day delivery",pt:"Entrega extra rápida em 2 dias"},desc:{es:"Tus 3 videos listos en 2 días.",en:"Your 3 videos ready in 2 days.",pt:"Seus 3 vídeos prontos em 2 dias."}},
+      {id:"rev",price:15,plusDay:1,name:{es:"Revisión adicional",en:"Additional revision",pt:"Revisão adicional"},desc:{es:"Una ronda más de cambios después de la entrega.",en:"One more round of changes after delivery.",pt:"Mais uma rodada de ajustes após a entrega."}},
+      {id:"source",price:35,name:{es:"Incluir archivo fuente",en:"Include source file",pt:"Incluir arquivo fonte"},desc:{es:"El proyecto de edición original para que hagas cambios en el futuro.",en:"The original edit project so you can make future changes.",pt:"O projeto de edição original para você fazer alterações no futuro."}}
     ]},
-  { id:"premium", name:"Premium", kind:"5 Reels / Shorts · Alta gama", price:450, days:6,
-    desc:"5 videos de primer nivel con movimiento avanzado, optimización de ganchos visuales, SFX, miniaturas personalizadas y archivo fuente.",
+  { id:"premium", name:"Premium", kind:{es:"5 Reels / Shorts · Alta gama",en:"5 Reels / Shorts · High-end",pt:"5 Reels / Shorts · Alto padrão"}, price:450, days:6,
+    desc:{es:"5 videos de primer nivel con movimiento avanzado, optimización de ganchos visuales, SFX, miniaturas personalizadas y archivo fuente.",
+          en:"5 top-tier videos with advanced motion, optimized visual hooks, SFX, custom thumbnails and source file.",
+          pt:"5 vídeos de primeira linha com movimento avançado, ganchos visuais otimizados, SFX, miniaturas personalizadas e arquivo fonte."},
     feats:{color:true,sound:true,motion:true,subs:true,thumb:true,source:true}, footage:60, runtime:1, revisions:3,
     extras:[
-      {id:"fast",name:"Entrega extra rápida en 3 días",price:100,fastDays:3,desc:"Tus 5 videos listos en 3 días."},
-      {id:"rev",name:"Revisión adicional",price:15,plusDay:1,desc:"Una ronda más de cambios después de la entrega."}
+      {id:"fast",price:100,fastDays:3,name:{es:"Entrega extra rápida en 3 días",en:"Extra-fast 3-day delivery",pt:"Entrega extra rápida em 3 dias"},desc:{es:"Tus 5 videos listos en 3 días.",en:"Your 5 videos ready in 3 days.",pt:"Seus 5 vídeos prontos em 3 dias."}},
+      {id:"rev",price:15,plusDay:1,name:{es:"Revisión adicional",en:"Additional revision",pt:"Revisão adicional"},desc:{es:"Una ronda más de cambios después de la entrega.",en:"One more round of changes after delivery.",pt:"Mais uma rodada de ajustes após a entrega."}}
     ]}
 ];
-const FEAT_LABELS = {color:"Corrección y gradación de color",sound:"Diseño y mezcla de sonido",motion:"Motion graphics",subs:"Subtítulos animados",thumb:"Miniatura incluida",source:"Archivo fuente"};
+const FEAT_LABELS = {
+  color:{es:"Corrección y gradación de color",en:"Color correction and grading",pt:"Correção e gradação de cor"},
+  sound:{es:"Diseño y mezcla de sonido",en:"Sound design and mixing",pt:"Design e mixagem de som"},
+  motion:"Motion graphics",
+  subs:{es:"Subtítulos animados",en:"Animated subtitles",pt:"Legendas animadas"},
+  thumb:{es:"Miniatura incluida",en:"Thumbnail included",pt:"Miniatura incluída"},
+  source:{es:"Archivo fuente",en:"Source file",pt:"Arquivo fonte"}
+};
 
 const MONTHLY = [
-  { name:"Starter Premium", pieces:12, was:480, now:420, who:"Infoproductor pequeño o coach con poco tiempo",
-    items:["12 reels o shorts al mes (3 por semana)","Edición dinámica: subtítulos, zooms, efectos limpios y branding","Portada personalizada para cada video","Adaptación a los formatos que necesites (1:1, 9:16, 16:9)","Entrega semanal organizada en Google Drive"]},
-  { name:"Edición + Guionización + Estrategia", pieces:14, was:1050, now:910, hot:true, who:"Coach, mentor o creador que ya factura",
-    items:["14 reels premium con efectos avanzados","Guiones personalizados con dos sesiones de planificación","Asesoría de grabación: encuadre, audio, ritmo y qué decir","Diseño visual completo: portadas, tipografía y colores","Títulos y hooks optimizados con IA","Una reunión mensual de revisión y estrategia"]},
-  { name:"Full Visual System", pieces:20, was:2000, now:1700, who:"Mentor o agencia que lanza programas online",
-    items:["20 reels premium al mes con estilo personalizado","Guionización avanzada con estructura narrativa (hook, historia, CTA)","Asesoría de grabación y setup: cámara, luz, micro y fondo","Portadas, carruseles y banners para anuncios","Análisis de competidores y prompts para hooks","Gestión del calendario de publicación","Dos reuniones mensuales","Entrega con carpetas, miniaturas y nombres profesionales"]}
+  { name:"Starter Premium", pieces:12, was:480, now:420,
+    who:{es:"Infoproductor pequeño o coach con poco tiempo",en:"Small info-product creator or busy coach",pt:"Pequeno infoprodutor ou coach com pouco tempo"},
+    items:{es:["12 reels o shorts al mes (3 por semana)","Edición dinámica: subtítulos, zooms, efectos limpios y branding","Portada personalizada para cada video","Adaptación a los formatos que necesites (1:1, 9:16, 16:9)","Entrega semanal organizada en Google Drive"],
+           en:["12 reels or shorts per month (3 per week)","Dynamic editing: subtitles, zooms, clean effects and branding","Custom cover for every video","Adapted to the formats you need (1:1, 9:16, 16:9)","Weekly delivery organized in Google Drive"],
+           pt:["12 reels ou shorts por mês (3 por semana)","Edição dinâmica: legendas, zooms, efeitos limpos e branding","Capa personalizada para cada vídeo","Adaptação aos formatos que você precisar (1:1, 9:16, 16:9)","Entrega semanal organizada no Google Drive"]}},
+  { name:{es:"Edición + Guionización + Estrategia",en:"Editing + Scripting + Strategy",pt:"Edição + Roteiro + Estratégia"}, pieces:14, was:1050, now:910, hot:true,
+    who:{es:"Coach, mentor o creador que ya factura",en:"Coach, mentor or creator already making sales",pt:"Coach, mentor ou criador que já fatura"},
+    items:{es:["14 reels premium con efectos avanzados","Guiones personalizados con dos sesiones de planificación","Asesoría de grabación: encuadre, audio, ritmo y qué decir","Diseño visual completo: portadas, tipografía y colores","Títulos y hooks optimizados con IA","Una reunión mensual de revisión y estrategia"],
+           en:["14 premium reels with advanced effects","Custom scripts with two planning sessions","Filming guidance: framing, audio, pacing and what to say","Full visual design: covers, typography and colors","Titles and hooks optimized with AI","One monthly review and strategy meeting"],
+           pt:["14 reels premium com efeitos avançados","Roteiros personalizados com duas sessões de planejamento","Orientação de gravação: enquadramento, áudio, ritmo e o que dizer","Design visual completo: capas, tipografia e cores","Títulos e hooks otimizados com IA","Uma reunião mensal de revisão e estratégia"]}},
+  { name:"Full Visual System", pieces:20, was:2000, now:1700,
+    who:{es:"Mentor o agencia que lanza programas online",en:"Mentor or agency launching online programs",pt:"Mentor ou agência que lança programas online"},
+    items:{es:["20 reels premium al mes con estilo personalizado","Guionización avanzada con estructura narrativa (hook, historia, CTA)","Asesoría de grabación y setup: cámara, luz, micro y fondo","Portadas, carruseles y banners para anuncios","Análisis de competidores y prompts para hooks","Gestión del calendario de publicación","Dos reuniones mensuales","Entrega con carpetas, miniaturas y nombres profesionales"],
+           en:["20 premium reels per month with a custom style","Advanced scripting with narrative structure (hook, story, CTA)","Filming and setup guidance: camera, light, mic and background","Covers, carousels and ad banners","Competitor analysis and hook prompts","Publishing calendar management","Two monthly meetings","Delivery with folders, thumbnails and professional naming"],
+           pt:["20 reels premium por mês com estilo personalizado","Roteiro avançado com estrutura narrativa (hook, história, CTA)","Orientação de gravação e setup: câmera, luz, microfone e fundo","Capas, carrosséis e banners para anúncios","Análise de concorrentes e prompts para hooks","Gestão do calendário de publicação","Duas reuniões mensais","Entrega com pastas, miniaturas e nomes profissionais"]}}
 ];
 
 const V = "assets/vid/", I = "assets/img/";
 const REELS = [
-  {v:"reel1",t:"Haz que dejen de scrollear",s:"Reel · motion graphics"},
-  {v:"reel2",t:"Cada frame tiene un porqué",s:"Reel · B-roll y subtítulos"},
-  {v:"reel3",t:"Tienes 3 segundos",s:"Reel · gancho y retención"},
-  {v:"podcast",t:"Clip de podcast",s:"Short · subtítulos dinámicos"},
-  {v:"vozenoff",t:"Voz en off: desastres nucleares",s:"Short · narración y tipografía"},
-  {v:"minivlog",t:"Minivlog: mi cueva",s:"Short · storytelling"}
+  {v:"reel1",t:{es:"Haz que dejen de scrollear",en:"Make them stop scrolling",pt:"Faça pararem de rolar"},s:{es:"Reel · motion graphics",en:"Reel · motion graphics",pt:"Reel · motion graphics"}},
+  {v:"reel2",t:{es:"Cada frame tiene un porqué",en:"Every frame has a reason",pt:"Cada frame tem um porquê"},s:{es:"Reel · B-roll y subtítulos",en:"Reel · B-roll and subtitles",pt:"Reel · B-roll e legendas"}},
+  {v:"reel3",t:{es:"Tienes 3 segundos",en:"You have 3 seconds",pt:"Você tem 3 segundos"},s:{es:"Reel · gancho y retención",en:"Reel · hook and retention",pt:"Reel · gancho e retenção"}},
+  {v:"podcast",t:{es:"Clip de podcast",en:"Podcast clip",pt:"Corte de podcast"},s:{es:"Short · subtítulos dinámicos",en:"Short · dynamic subtitles",pt:"Short · legendas dinâmicas"}},
+  {v:"vozenoff",t:{es:"Voz en off: desastres nucleares",en:"Voice-over: nuclear disasters",pt:"Narração: desastres nucleares"},s:{es:"Short · narración y tipografía",en:"Short · narration and typography",pt:"Short · narração e tipografia"}},
+  {v:"minivlog",t:{es:"Minivlog: mi cueva",en:"Mini vlog: my cave",pt:"Minivlog: minha caverna"},s:{es:"Short · storytelling",en:"Short · storytelling",pt:"Short · storytelling"}}
 ];
 const CAROUSELS = [
-  {id:"c1",t:"Así nació mi logo en movimiento",s:"Carrusel animado · 5 láminas"},
-  {id:"c2",t:"5 videos que tu marca necesita",s:"Carrusel animado · 5 láminas"},
-  {id:"c3",t:"Editar con ritmo",s:"Carrusel animado · 5 láminas"}
+  {id:"c1",t:{es:"Así nació mi logo en movimiento",en:"How my animated logo was born",pt:"Como nasceu meu logo animado"}},
+  {id:"c2",t:{es:"5 videos que tu marca necesita",en:"5 videos your brand needs",pt:"5 vídeos que sua marca precisa"}},
+  {id:"c3",t:{es:"Editar con ritmo",en:"Editing with rhythm",pt:"Editar com ritmo"}}
 ];
+/* Categorías del diseño gráfico (no muestran nombres de clientes) */
+const DGROUPS = {
+  covers:{es:"Portadas",en:"Covers",pt:"Capas"},
+  snacks:{es:"Marca de snacks",en:"Snack brand",pt:"Marca de petiscos"},
+  bar:{es:"Restaurante y bar",en:"Restaurant & bar",pt:"Restaurante e bar"},
+  coastal:{es:"Comida costeña",en:"Coastal cuisine",pt:"Culinária costeira"}
+};
+/* [archivo, título, categoría] */
 const DESIGN = [
-  ["port_tiktok","Portada: Mi primer video","Portadas"],["port_girasoles","Portada: Los girasoles","Portadas"],["port_cueva","Portada: Detrás de cámaras","Portadas"],
-  ["boc_bites","Boccocitos Bites","Boccocitos"],["boc_gourmet","Línea gourmet","Boccocitos"],["boc_mundial","Apoyo a la Tri","Boccocitos"],["boc_prov","Provincialización de Manabí","Boccocitos"],["boc_trad","Línea tradicional","Boccocitos"],["boc_bolon","Mini bolón de maduro","Boccocitos"],["boc_verde","María Pipona de verde","Boccocitos"],["boc_yuca","Bites de yuca y plátano","Boccocitos"],
-  ["cam_mule","Moscow Mule","Caminito"],["cam_laguna","Laguna Azul","Caminito"],["cam_fresa","Margarita de fresa","Caminito"],["cam_padre","Día del Padre","Caminito"],["cam_ninos","Los niños comen gratis","Caminito"],
-  ["mp_combos","Nuevos combos costeños","María Pipona"],["mp_gol","¡Gol contra el hambre!","María Pipona"],["mp_bolon","Bolón de chicharrón","María Pipona"],["mp_combo2","Combo 2","María Pipona"],["mp_conchas","Conchas asadas","María Pipona"],["mp_tri","Partido de la Tri","María Pipona"],["mp_marinero","Arroz marinero","María Pipona"],["mp_enamorar","Bolón con camarones","María Pipona"],["mp_caldo","Caldo de bola de verde","María Pipona"],["mp_padre","Feliz Día del Padre","María Pipona"],["mp_problema","¿Tienes un problema?","María Pipona"],["mp_ceviche","Ceviche de camarón","María Pipona"],["mp_cumple","Promo cumpleañero","María Pipona"],["mp_madres","Día de las Madres","María Pipona"],
-  ["mp_postre_tiramisu","Tarjeta: Tiramisú de pistacho","María Pipona"],["mp_postre_velvet","Tarjeta: Red Velvet","María Pipona"],["mp_postre_cheese","Tarjeta: Cheesecake","María Pipona"]
+  ["port_tiktok",{es:"Portada: Mi primer video",en:"Cover: My first video",pt:"Capa: Meu primeiro vídeo"},"covers"],
+  ["port_girasoles",{es:"Portada: Los girasoles",en:"Cover: The sunflowers",pt:"Capa: Os girassóis"},"covers"],
+  ["port_cueva",{es:"Portada: Detrás de cámaras",en:"Cover: Behind the scenes",pt:"Capa: Bastidores"},"covers"],
+  ["boc_bites",{es:"Lanzamiento de línea",en:"Product line launch",pt:"Lançamento de linha"},"snacks"],
+  ["boc_gourmet",{es:"Línea gourmet",en:"Gourmet line",pt:"Linha gourmet"},"snacks"],
+  ["boc_mundial",{es:"Apoyo a la selección",en:"Supporting the national team",pt:"Apoio à seleção"},"snacks"],
+  ["boc_prov",{es:"Fecha cívica local",en:"Local civic holiday",pt:"Data cívica local"},"snacks"],
+  ["boc_trad",{es:"Línea tradicional",en:"Traditional line",pt:"Linha tradicional"},"snacks"],
+  ["boc_bolon",{es:"Mini bolón de maduro",en:"Mini sweet plantain ball",pt:"Mini bolinho de banana madura"},"snacks"],
+  ["boc_verde",{es:"Bocadito de verde",en:"Green plantain bite",pt:"Petisco de banana verde"},"snacks"],
+  ["boc_yuca",{es:"Bocaditos de yuca y plátano",en:"Cassava and plantain bites",pt:"Petiscos de mandioca e banana"},"snacks"],
+  ["cam_mule","Moscow Mule","bar"],
+  ["cam_laguna",{es:"Cóctel Laguna Azul",en:"Blue Lagoon cocktail",pt:"Coquetel Lagoa Azul"},"bar"],
+  ["cam_fresa",{es:"Margarita de fresa",en:"Strawberry margarita",pt:"Margarita de morango"},"bar"],
+  ["cam_padre",{es:"Día del Padre",en:"Father's Day",pt:"Dia dos Pais"},"bar"],
+  ["cam_ninos",{es:"Los niños comen gratis",en:"Kids eat free",pt:"Crianças comem grátis"},"bar"],
+  ["mp_combos",{es:"Nuevos combos costeños",en:"New coastal combos",pt:"Novos combos costeiros"},"coastal"],
+  ["mp_gol",{es:"¡Gol contra el hambre!",en:"Goal against hunger!",pt:"Gol contra a fome!"},"coastal"],
+  ["mp_bolon",{es:"Bolón de chicharrón",en:"Plantain ball with pork crackling",pt:"Bolinho com torresmo"},"coastal"],
+  ["mp_combo2",{es:"Promo de combo",en:"Combo promo",pt:"Promoção de combo"},"coastal"],
+  ["mp_conchas",{es:"Conchas asadas",en:"Grilled clams",pt:"Conchas grelhadas"},"coastal"],
+  ["mp_tri",{es:"Partido de la selección",en:"National team match",pt:"Jogo da seleção"},"coastal"],
+  ["mp_marinero",{es:"Arroz marinero",en:"Seafood rice",pt:"Arroz de frutos do mar"},"coastal"],
+  ["mp_enamorar",{es:"Bolón con camarones",en:"Plantain ball with shrimp",pt:"Bolinho com camarão"},"coastal"],
+  ["mp_caldo",{es:"Caldo de bola de verde",en:"Green plantain dumpling soup",pt:"Caldo de bolinho de banana verde"},"coastal"],
+  ["mp_padre",{es:"Feliz Día del Padre",en:"Happy Father's Day",pt:"Feliz Dia dos Pais"},"coastal"],
+  ["mp_problema",{es:"¿Tienes un problema?",en:"Got a problem?",pt:"Tem um problema?"},"coastal"],
+  ["mp_ceviche",{es:"Ceviche de camarón",en:"Shrimp ceviche",pt:"Ceviche de camarão"},"coastal"],
+  ["mp_cumple",{es:"Promo cumpleañero",en:"Birthday promo",pt:"Promoção de aniversário"},"coastal"],
+  ["mp_madres",{es:"Día de las Madres",en:"Mother's Day",pt:"Dia das Mães"},"coastal"],
+  ["mp_postre_tiramisu",{es:"Tarjeta de postre: tiramisú",en:"Dessert card: tiramisu",pt:"Cartão de sobremesa: tiramisù"},"coastal"],
+  ["mp_postre_velvet",{es:"Tarjeta de postre: red velvet",en:"Dessert card: red velvet",pt:"Cartão de sobremesa: red velvet"},"coastal"],
+  ["mp_postre_cheese",{es:"Tarjeta de postre: cheesecake",en:"Dessert card: cheesecake",pt:"Cartão de sobremesa: cheesecake"},"coastal"]
 ];
-const STATS = [[84,"+","piezas gráficas para marcas"],[3,"","marcas de comida confían en mi diseño"],[3,"","idiomas: español, inglés, portugués"],[1," día","entrega express disponible"]];
+const STATS = [
+  [84,"+",{es:"piezas gráficas para marcas",en:"graphic pieces for brands",pt:"peças gráficas para marcas"}],
+  [3,"",{es:"marcas han confiado en mi diseño",en:"brands have trusted my design",pt:"marcas confiaram no meu design"}],
+  [3,"",{es:"idiomas: español, inglés, portugués",en:"languages: Spanish, English, Portuguese",pt:"idiomas: espanhol, inglês, português"}],
+  [1,{es:" día",en:" day",pt:" dia"},{es:"entrega express disponible",en:"express delivery available",pt:"entrega expressa disponível"}]
+];
 const TOOLS = [["Pr","Premiere Pro","#9999ff"],["Ae","After Effects","#cf96fd"],["Ps","Photoshop","#31a8ff"],["Ai","Illustrator","#ff9a00"]];
 const STEPS = [
-  ["Brief","Me envías tu material bruto, guion o referencias, tu logo y colores. Definimos objetivo y estilo.","M4 5h16v14H4zM8 9h8M8 13h5"],
-  ["Edición","Cortes con ritmo, subtítulos animados, motion graphics, color y diseño de sonido.","M4 6h16M4 12h10M4 18h16M17 9l3 3-3 3"],
-  ["Revisión","Te comparto el video y ajusto según tus comentarios dentro de las revisiones incluidas.","M4 12a8 8 0 1 0 3-6.2M4 4v5h5"],
-  ["Entrega","Exportación vertical 9:16 en alta resolución, lista para publicar y crecer.","M5 19L19 5M19 5h-7M19 5v7"]
+  [{es:"Brief",en:"Brief",pt:"Briefing"},{es:"Me envías tu material bruto, guion o referencias, tu logo y colores. Definimos objetivo y estilo.",en:"You send me your raw footage, script or references, your logo and colors. We define the goal and style.",pt:"Você me envia seu material bruto, roteiro ou referências, seu logo e cores. Definimos objetivo e estilo."},"M4 5h16v14H4zM8 9h8M8 13h5"],
+  [{es:"Edición",en:"Editing",pt:"Edição"},{es:"Cortes con ritmo, subtítulos animados, motion graphics, color y diseño de sonido.",en:"Rhythmic cuts, animated subtitles, motion graphics, color and sound design.",pt:"Cortes com ritmo, legendas animadas, motion graphics, cor e design de som."},"M4 6h16M4 12h10M4 18h16M17 9l3 3-3 3"],
+  [{es:"Revisión",en:"Review",pt:"Revisão"},{es:"Te comparto el video y ajusto según tus comentarios dentro de las revisiones incluidas.",en:"I share the video and adjust it based on your feedback within the included revisions.",pt:"Compartilho o vídeo e ajusto conforme seus comentários dentro das revisões incluídas."},"M4 12a8 8 0 1 0 3-6.2M4 4v5h5"],
+  [{es:"Entrega",en:"Delivery",pt:"Entrega"},{es:"Exportación vertical 9:16 en alta resolución, lista para publicar y crecer.",en:"Vertical 9:16 export in high resolution, ready to post and grow.",pt:"Exportação vertical 9:16 em alta resolução, pronta para publicar e crescer."},"M5 19L19 5M19 5h-7M19 5v7"]
 ];
 const FAQ = [
-  ["¿Qué necesitas de mí para empezar?","Tu material bruto o clips, las instrucciones o el guion si lo tienes, y opcionalmente el logo de tu marca, fuentes o referencias de color."],
-  ["¿Cuánto tarda la entrega?","Básico en 2 días, Standard en 4 y Premium en 6. Con entrega express: 1, 2 o 3 días respectivamente. Las revisiones adicionales, motion graphics y miniaturas suman 1 día cada uno."],
-  ["¿Cuántas revisiones incluye?","Básico y Standard incluyen 2 revisiones; Premium incluye 3. Puedes sumar revisiones adicionales por USD 15 cada una."],
-  ["¿En qué formato entregas?","Exportación vertical 9:16 en alta resolución para Reels, TikTok y Shorts. En los planes mensuales adapto a 1:1, 9:16 y 16:9."],
-  ["¿La música tiene derechos?","Uso música libre de derechos y efectos de sonido (SFX) para que publiques sin problemas."],
-  ["¿Cómo aparto mi orden?","Arma tu paquete, elige WhatsApp, Instagram, correo o TikTok y envíame el resumen. Te respondo para confirmar detalles, pago y fecha de inicio."],
-  ["¿Haces pedidos personalizados?","Sí. Si necesitas algo distinto a los paquetes o un plan mensual a tu medida, escríbeme antes de ordenar y encontramos la mejor opción."]
+  [{es:"¿Qué necesitas de mí para empezar?",en:"What do you need from me to start?",pt:"Do que você precisa para começar?"},
+   {es:"Tu material bruto o clips, las instrucciones o el guion si lo tienes, y opcionalmente el logo de tu marca, fuentes o referencias de color.",en:"Your raw footage or clips, instructions or script if you have one, and optionally your brand logo, fonts or color references.",pt:"Seu material bruto ou clipes, as instruções ou o roteiro se tiver, e opcionalmente o logo da sua marca, fontes ou referências de cor."}],
+  [{es:"¿Cuánto tarda la entrega?",en:"How long is delivery?",pt:"Quanto tempo leva a entrega?"},
+   {es:"Básico en 2 días, Standard en 4 y Premium en 6. Con entrega express: 1, 2 o 3 días respectivamente. Las revisiones adicionales, motion graphics y miniaturas suman 1 día cada uno.",en:"Basic in 2 days, Standard in 4 and Premium in 6. With express delivery: 1, 2 or 3 days respectively. Additional revisions, motion graphics and thumbnails add 1 day each.",pt:"Básico em 2 dias, Standard em 4 e Premium em 6. Com entrega expressa: 1, 2 ou 3 dias, respectivamente. Revisões adicionais, motion graphics e miniaturas somam 1 dia cada."}],
+  [{es:"¿Cuántas revisiones incluye?",en:"How many revisions are included?",pt:"Quantas revisões estão incluídas?"},
+   {es:"Básico y Standard incluyen 2 revisiones; Premium incluye 3. Puedes sumar revisiones adicionales por USD 15 cada una.",en:"Basic and Standard include 2 revisions; Premium includes 3. You can add extra revisions for USD 15 each.",pt:"Básico e Standard incluem 2 revisões; Premium inclui 3. Você pode adicionar revisões extras por USD 15 cada."}],
+  [{es:"¿En qué formato entregas?",en:"What format do you deliver in?",pt:"Em que formato você entrega?"},
+   {es:"Exportación vertical 9:16 en alta resolución para Reels, TikTok y Shorts. En los planes mensuales adapto a 1:1, 9:16 y 16:9.",en:"Vertical 9:16 export in high resolution for Reels, TikTok and Shorts. In monthly plans I adapt to 1:1, 9:16 and 16:9.",pt:"Exportação vertical 9:16 em alta resolução para Reels, TikTok e Shorts. Nos planos mensais adapto para 1:1, 9:16 e 16:9."}],
+  [{es:"¿La música tiene derechos?",en:"Is the music copyright-free?",pt:"A música tem direitos autorais?"},
+   {es:"Uso música libre de derechos y efectos de sonido (SFX) para que publiques sin problemas.",en:"I use royalty-free music and sound effects (SFX) so you can post without issues.",pt:"Uso música livre de direitos e efeitos sonoros (SFX) para você publicar sem problemas."}],
+  [{es:"¿Cómo empezamos?",en:"How do we get started?",pt:"Como começamos?"},
+   {es:"Agenda la asesoría gratuita de 30 minutos escribiéndome por Instagram o TikTok. En la llamada reviso tu contenido, entiendo tus objetivos y te propongo el paquete o la cotización que mejor te funcione.",en:"Book the free 30-minute consultation by messaging me on Instagram or TikTok. On the call I review your content, understand your goals and propose the package or quote that works best for you.",pt:"Agende a consultoria gratuita de 30 minutos me escrevendo no Instagram ou TikTok. Na chamada reviso seu conteúdo, entendo seus objetivos e proponho o pacote ou orçamento que funcione melhor para você."}],
+  [{es:"¿La asesoría tiene algún costo?",en:"Does the consultation cost anything?",pt:"A consultoria tem algum custo?"},
+   {es:"No. La llamada de 30 minutos es gratuita y sin compromiso: te llevas ideas concretas para tu contenido aunque decidas no contratar.",en:"No. The 30-minute call is free with no commitment: you'll leave with concrete ideas for your content even if you decide not to hire me.",pt:"Não. A chamada de 30 minutos é gratuita e sem compromisso: você sai com ideias concretas para seu conteúdo mesmo que decida não contratar."}],
+  [{es:"¿Los precios de los paquetes son fijos?",en:"Are the package prices fixed?",pt:"Os preços dos pacotes são fixos?"},
+   {es:"Son precios de referencia. Cada marca necesita algo distinto, así que en la asesoría ajustamos el alcance y te doy una cotización a tu medida.",en:"They're reference prices. Every brand needs something different, so in the consultation we adjust the scope and I give you a tailored quote.",pt:"São preços de referência. Cada marca precisa de algo diferente, então na consultoria ajustamos o escopo e faço um orçamento sob medida."}]
 ];
+
+/* Textos de la interfaz */
+const UI = {
+ es:{nTrab:"Trabajos",nPaq:"Paquetes",nMens:"Mensual",nSobre:"Sobre mí",nProc:"Proceso",nFaq:"FAQ",cotizar:"Agendar llamada",
+  heroTag:"Editor de video · Ecuador",h1a:"Videos que",h1b:"detienen",h1c:"el scroll.",lede:"apuntando siempre más alto",
+  heroSub:"Edito Reels, TikTok y YouTube Shorts de alta retención para marcas personales, cursos y negocios: cortes con ritmo, subtítulos animados, motion graphics y sonido que engancha desde el primer segundo.",
+  cta1:"Asesoría gratis →",cta2:"Ver trabajos",chipA:"formato vertical 9:16",chipB:"Entrega desde 1 día",chipBs:"con entrega express",
+  marquee:["Reels","TikTok","YouTube Shorts","Motion graphics","Subtítulos animados","Diseño de sonido","Color grading","Branding","Carruseles","Flyers"],
+  trabT:"Trabajos",trabS:"cada frame tiene un porqué",tabV:"Reels y Shorts",tabC:"Carruseles animados",tabM:"Motion y streaming",tabD:"Diseño gráfico",all:"Todos",
+  noteV:"Pasa el cursor para reproducir · clic para verlo con sonido.",noteC:"Cada lámina es un video en loop. En el visor puedes pasar de lámina en lámina.",
+  carSub:"Carrusel animado · 5 láminas",hover:"pasa el cursor",slide:"Lámina {n} de 5",
+  promoT:"AIOROS · Paquete visual para streaming",promoS:"Overlays animados, escenas, paneles y emotes",logoT:"Logo animado en After Effects",logoS:"Arco, flecha y destello neón",
+  banT:"Banner de perfil",offT:"Pantalla sin conexión",
+  paqT:"Paquetes",paqS:"precios de referencia, a tu medida en una llamada",paqNote:"Estos son mis paquetes base. Cada proyecto es distinto: en una asesoría gratuita reviso tu contenido y te cotizo según tus necesidades.",
+  choose:"Elegir",footage:"Material que envías",upTo:"hasta",runtime:"Duración por video",revisions:"Revisiones",delivery:"Entrega",day:"día",days:"días",
+  extrasFor:"Extras para",extrasNote:"Mejora tu orden. Los extras con +1 día suman tiempo de entrega.",plusDay:"+1 día",
+  orden:"Tu orden",qtyL:"Cantidad de paquetes",total:"Total",eta:"Entrega estimada",packs:"paquetes",
+  fName:"Tu nombre",fNameP:"Ej. Ana Pérez",fBrand:"Marca o negocio",fBrandP:"Ej. Café La Esquina",fIdea:"Cuéntame tu idea (opcional)",fIdeaP:"Tipo de video, referencias, fecha que necesitas…",
+  apartar:"Apartar orden por:",copyBtn:"Copiar resumen de la orden",fine:"En Instagram y TikTok el resumen se copia solo: pégalo en el chat. Correo:",
+  ribbon:"Precio especial por suscripción",mT:"Planes mensuales",mS:"contenido constante, sin pensar en edición",mNote:"Para marcas que publican cada semana. Pagas menos por pieza y tienes un editor fijo que ya conoce tu estilo.",
+  perMonth:"/mes",pieces:"piezas",perPiece:"por pieza",save:"ahorras",reserve:"Reservar este plan por:",
+  sTag:"Sobre mí",sT:"Hola, soy Leonardo",sS:"conóceme un poco",
+  sP1:"Soy ingeniero industrial enfocado en edición de video y creación de contenido visual. Combino precisión técnica y optimización de procesos con diseño creativo para entregar trabajo claro y de calidad, a tiempo.",
+  sP2:"Edito videos para Reels, TikTok y YouTube, creo gráficos en movimiento y anuncios cortos, y diseño para redes sociales: banners, flyers y carruseles. Trabajo de forma autónoma, soy detallista y me enfoco en resultados prácticos.",
+  f1:"Ing. Industrial · Universidad Técnica de Manabí, 2024",f2:"Español nativo · Inglés y portugués conversacional",f3:"Proyectos freelance y en equipo",
+  pT:"Así trabajamos",pS:"de la idea al video final",fqT:"Preguntas frecuentes",fqS:"lo que suelen preguntarme",
+  cTag:"Contacto",cT:"¿Listo para que dejen de scrollear?",cS:"escríbeme y armamos la mejor opción para tus objetivos",foot:"Editor de video · Ecuador · © 2026",
+  email:"Correo",tCopied:"Resumen copiado: pégalo en el chat ✦",tOpen:"Abre el chat y envíame tu paquete elegido",tMail:"Si no se abre tu correo, escríbeme a ",tCopyOk:"Resumen copiado ✦",tCopyFail:"No se pudo copiar, selecciónalo manualmente",
+  sumHi:"Hola Leonardo, quiero apartar una orden:",sumPkg:"Paquete",sumExtras:"Extras",sumNone:"ninguno",sumQty:"Cantidad",sumName:"Nombre",sumBrand:"Marca/negocio",sumIdea:"Idea",
+  extrasOpt:"Extras opcionales",book:"Agendar asesoría",aTag:"Asesoría personalizada",aT:"¿Ningún paquete se adapta a lo que buscas?",aP:"Agenda una llamada gratuita de 30 minutos. Reviso tu contenido actual, entiendo tus objetivos y te armo una propuesta a tu medida.",a1:"Mini auditoría de tus redes y videos",a2:"Ideas concretas para mejorar tu retención",a3:"Cotización personalizada y sin compromiso",aFree:"Asesoría gratuita",aBtn:"Agenda ya",aVia:"Escríbeme por Instagram o TikTok y coordinamos el horario.",cBtn:"Agenda tu asesoría gratuita",tBook:"Mensaje copiado: envíamelo por mensaje directo ✦",tBookNo:"Escríbeme en Instagram para agendar tu llamada",msgGen:"Hola Leonardo, quiero agendar la asesoría gratuita de 30 minutos.",msgPkg:"Hola Leonardo, me interesa el paquete {x}. Quiero agendar la asesoría gratuita de 30 minutos.",msgPlan:"Hola Leonardo, me interesa el plan mensual {x}. Quiero agendar la asesoría gratuita de 30 minutos.",planHi:"Hola Leonardo, quiero apartar un plan mensual:",planL:"Plan",planPrice:"Precio",planBefore:"antes",perMonthW:"al mes",mailSubj:"Nueva orden"},
+ en:{nTrab:"Work",nPaq:"Packages",nMens:"Monthly",nSobre:"About",nProc:"Process",nFaq:"FAQ",cotizar:"Book a call",
+  heroTag:"Video editor · Ecuador",h1a:"Videos that",h1b:"stop the",h1c:"scroll.",lede:"always aiming higher",
+  heroSub:"I edit high-retention Reels, TikToks and YouTube Shorts for personal brands, courses and businesses: rhythmic cuts, animated subtitles, motion graphics and sound that hooks from the very first second.",
+  cta1:"Free consultation →",cta2:"See my work",chipA:"vertical 9:16 format",chipB:"Delivery from 1 day",chipBs:"with express delivery",
+  marquee:["Reels","TikTok","YouTube Shorts","Motion graphics","Animated subtitles","Sound design","Color grading","Branding","Carousels","Flyers"],
+  trabT:"Work",trabS:"every frame has a reason",tabV:"Reels & Shorts",tabC:"Animated carousels",tabM:"Motion & streaming",tabD:"Graphic design",all:"All",
+  noteV:"Hover to play · click to watch with sound.",noteC:"Each slide is a looping video. In the viewer you can move slide by slide.",
+  carSub:"Animated carousel · 5 slides",hover:"hover over it",slide:"Slide {n} of 5",
+  promoT:"AIOROS · Streaming visual package",promoS:"Animated overlays, scenes, panels and emotes",logoT:"Logo animated in After Effects",logoS:"Bow, arrow and neon flash",
+  banT:"Profile banner",offT:"Offline screen",
+  paqT:"Packages",paqS:"reference prices, tailored to you on a call",paqNote:"These are my base packages. Every project is different: in a free consultation I review your content and quote according to your needs.",
+  choose:"Choose",footage:"Footage you provide",upTo:"up to",runtime:"Length per video",revisions:"Revisions",delivery:"Delivery",day:"day",days:"days",
+  extrasFor:"Extras for",extrasNote:"Upgrade your order. Extras marked +1 day add delivery time.",plusDay:"+1 day",
+  orden:"Your order",qtyL:"Number of packages",total:"Total",eta:"Estimated delivery",packs:"packages",
+  fName:"Your name",fNameP:"e.g. Anna Smith",fBrand:"Brand or business",fBrandP:"e.g. Corner Café",fIdea:"Tell me your idea (optional)",fIdeaP:"Type of video, references, date you need it…",
+  apartar:"Book your order via:",copyBtn:"Copy order summary",fine:"On Instagram and TikTok the summary is copied automatically: paste it in the chat. Email:",
+  ribbon:"Special subscription price",mT:"Monthly plans",mS:"steady content, no editing worries",mNote:"For brands that post every week. You pay less per piece and get a dedicated editor who already knows your style.",
+  perMonth:"/mo",pieces:"pieces",perPiece:"per piece",save:"save",reserve:"Book this plan via:",
+  sTag:"About me",sT:"Hi, I'm Leonardo",sS:"get to know me",
+  sP1:"I'm an industrial engineer focused on video editing and visual content creation. I combine technical precision and process optimization with creative design to deliver clear, quality work on time.",
+  sP2:"I edit videos for Reels, TikTok and YouTube, create motion graphics and short ads, and design for social media: banners, flyers and carousels. I work independently, I'm detail-oriented and focused on practical results.",
+  f1:"B.Sc. Industrial Engineering · Universidad Técnica de Manabí, 2024",f2:"Native Spanish · Conversational English and Portuguese",f3:"Freelance and team projects",
+  pT:"How we work",pS:"from idea to final video",fqT:"FAQ",fqS:"what clients usually ask",
+  cTag:"Contact",cT:"Ready to make them stop scrolling?",cS:"message me and we'll find the best option for your goals",foot:"Video editor · Ecuador · © 2026",
+  email:"Email",tCopied:"Summary copied: paste it in the chat ✦",tOpen:"Open the chat and send me your chosen package",tMail:"If your email app doesn't open, write to ",tCopyOk:"Summary copied ✦",tCopyFail:"Couldn't copy, please select it manually",
+  sumHi:"Hi Leonardo, I'd like to book an order:",sumPkg:"Package",sumExtras:"Extras",sumNone:"none",sumQty:"Quantity",sumName:"Name",sumBrand:"Brand/business",sumIdea:"Idea",
+  extrasOpt:"Optional extras",book:"Book a consultation",aTag:"Personalized consultation",aT:"None of the packages fit what you need?",aP:"Book a free 30-minute call. I review your current content, understand your goals and put together a proposal tailored to you.",a1:"Mini audit of your socials and videos",a2:"Concrete ideas to improve your retention",a3:"Custom quote with no commitment",aFree:"Free consultation",aBtn:"Book now",aVia:"Message me on Instagram or TikTok and we'll set a time.",cBtn:"Book your free consultation",tBook:"Message copied: send it to me by direct message ✦",tBookNo:"Message me on Instagram to book your call",msgGen:"Hi Leonardo, I'd like to book the free 30-minute consultation.",msgPkg:"Hi Leonardo, I'm interested in the {x} package. I'd like to book the free 30-minute consultation.",msgPlan:"Hi Leonardo, I'm interested in the {x} monthly plan. I'd like to book the free 30-minute consultation.",planHi:"Hi Leonardo, I'd like to book a monthly plan:",planL:"Plan",planPrice:"Price",planBefore:"was",perMonthW:"per month",mailSubj:"New order"},
+ pt:{nTrab:"Trabalhos",nPaq:"Pacotes",nMens:"Mensal",nSobre:"Sobre mim",nProc:"Processo",nFaq:"FAQ",cotizar:"Agendar chamada",
+  heroTag:"Editor de vídeo · Equador",h1a:"Vídeos que",h1b:"param a",h1c:"rolagem.",lede:"mirando sempre mais alto",
+  heroSub:"Edito Reels, TikToks e YouTube Shorts de alta retenção para marcas pessoais, cursos e negócios: cortes com ritmo, legendas animadas, motion graphics e som que prende desde o primeiro segundo.",
+  cta1:"Consultoria grátis →",cta2:"Ver trabalhos",chipA:"formato vertical 9:16",chipB:"Entrega a partir de 1 dia",chipBs:"com entrega expressa",
+  marquee:["Reels","TikTok","YouTube Shorts","Motion graphics","Legendas animadas","Design de som","Color grading","Branding","Carrosséis","Flyers"],
+  trabT:"Trabalhos",trabS:"cada frame tem um porquê",tabV:"Reels e Shorts",tabC:"Carrosséis animados",tabM:"Motion e streaming",tabD:"Design gráfico",all:"Todos",
+  noteV:"Passe o cursor para reproduzir · clique para ver com som.",noteC:"Cada lâmina é um vídeo em loop. No visualizador você passa de lâmina em lâmina.",
+  carSub:"Carrossel animado · 5 lâminas",hover:"passe o cursor",slide:"Lâmina {n} de 5",
+  promoT:"AIOROS · Pacote visual para streaming",promoS:"Overlays animados, cenas, painéis e emotes",logoT:"Logo animado no After Effects",logoS:"Arco, flecha e brilho neon",
+  banT:"Banner de perfil",offT:"Tela offline",
+  paqT:"Pacotes",paqS:"preços de referência, sob medida numa chamada",paqNote:"Estes são meus pacotes base. Cada projeto é diferente: numa consultoria gratuita reviso seu conteúdo e faço um orçamento conforme suas necessidades.",
+  choose:"Escolher",footage:"Material que você envia",upTo:"até",runtime:"Duração por vídeo",revisions:"Revisões",delivery:"Entrega",day:"dia",days:"dias",
+  extrasFor:"Extras para",extrasNote:"Melhore seu pedido. Extras com +1 dia somam tempo de entrega.",plusDay:"+1 dia",
+  orden:"Seu pedido",qtyL:"Quantidade de pacotes",total:"Total",eta:"Entrega estimada",packs:"pacotes",
+  fName:"Seu nome",fNameP:"Ex.: Ana Souza",fBrand:"Marca ou negócio",fBrandP:"Ex.: Café da Esquina",fIdea:"Conte sua ideia (opcional)",fIdeaP:"Tipo de vídeo, referências, data que precisa…",
+  apartar:"Reservar pedido por:",copyBtn:"Copiar resumo do pedido",fine:"No Instagram e TikTok o resumo é copiado automaticamente: cole no chat. E-mail:",
+  ribbon:"Preço especial por assinatura",mT:"Planos mensais",mS:"conteúdo constante, sem se preocupar com edição",mNote:"Para marcas que publicam toda semana. Você paga menos por peça e tem um editor fixo que já conhece seu estilo.",
+  perMonth:"/mês",pieces:"peças",perPiece:"por peça",save:"economize",reserve:"Reservar este plano por:",
+  sTag:"Sobre mim",sT:"Olá, sou o Leonardo",sS:"me conheça um pouco",
+  sP1:"Sou engenheiro industrial focado em edição de vídeo e criação de conteúdo visual. Combino precisão técnica e otimização de processos com design criativo para entregar trabalho claro e de qualidade, no prazo.",
+  sP2:"Edito vídeos para Reels, TikTok e YouTube, crio motion graphics e anúncios curtos, e faço design para redes sociais: banners, flyers e carrosséis. Trabalho de forma autônoma, sou detalhista e focado em resultados práticos.",
+  f1:"Eng. Industrial · Universidad Técnica de Manabí, 2024",f2:"Espanhol nativo · Inglês e português conversacional",f3:"Projetos freelance e em equipe",
+  pT:"Como trabalhamos",pS:"da ideia ao vídeo final",fqT:"Perguntas frequentes",fqS:"o que costumam me perguntar",
+  cTag:"Contato",cT:"Pronto para pararem de rolar?",cS:"me escreva e montamos a melhor opção para seus objetivos",foot:"Editor de vídeo · Equador · © 2026",
+  email:"E-mail",tCopied:"Resumo copiado: cole no chat ✦",tOpen:"Abra o chat e me envie o pacote escolhido",tMail:"Se seu e-mail não abrir, escreva para ",tCopyOk:"Resumo copiado ✦",tCopyFail:"Não foi possível copiar, selecione manualmente",
+  sumHi:"Olá Leonardo, quero reservar um pedido:",sumPkg:"Pacote",sumExtras:"Extras",sumNone:"nenhum",sumQty:"Quantidade",sumName:"Nome",sumBrand:"Marca/negócio",sumIdea:"Ideia",
+  extrasOpt:"Extras opcionais",book:"Agendar consultoria",aTag:"Consultoria personalizada",aT:"Nenhum pacote se encaixa no que você procura?",aP:"Agende uma chamada gratuita de 30 minutos. Reviso seu conteúdo atual, entendo seus objetivos e monto uma proposta sob medida.",a1:"Mini auditoria das suas redes e vídeos",a2:"Ideias concretas para melhorar sua retenção",a3:"Orçamento personalizado e sem compromisso",aFree:"Consultoria gratuita",aBtn:"Agende já",aVia:"Me escreva no Instagram ou TikTok e combinamos o horário.",cBtn:"Agende sua consultoria gratuita",tBook:"Mensagem copiada: me envie por mensagem direta ✦",tBookNo:"Me escreva no Instagram para agendar sua chamada",msgGen:"Olá Leonardo, quero agendar a consultoria gratuita de 30 minutos.",msgPkg:"Olá Leonardo, tenho interesse no pacote {x}. Quero agendar a consultoria gratuita de 30 minutos.",msgPlan:"Olá Leonardo, tenho interesse no plano mensal {x}. Quero agendar a consultoria gratuita de 30 minutos.",planHi:"Olá Leonardo, quero reservar um plano mensal:",planL:"Plano",planPrice:"Preço",planBefore:"antes",perMonthW:"por mês",mailSubj:"Novo pedido"}
+};
 /* ===================== fin de la zona editable ===================== */
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money = n => "USD " + n.toLocaleString("en-US");
+let lang = DEFAULT_LANG;
+try{const s=localStorage.getItem("lm_lang");if(s&&UI[s])lang=s}catch(e){}
+const L = v => (v && typeof v=="object" && !Array.isArray(v)) ? (v[lang] ?? v.es) : v;
+const T = k => UI[lang][k] ?? UI.es[k];
+const nDays = n => n+" "+(n==1?T("day"):T("days"));
+
 const ICON = {
-  whatsapp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.5 11.7a8.6 8.6 0 0 1-12.7 7.6L3.5 20.5l1.3-4.1A8.6 8.6 0 1 1 20.5 11.7Z"/><path fill="currentColor" stroke="none" d="M8.6 7.6c.3-.3.8-.3 1 0l1.1 1.8c.2.3.1.6-.1.9l-.6.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.6c.3-.2.6-.3.9-.1l1.8 1.1c.3.2.3.7 0 1l-.8.9c-.5.5-1.3.6-2 .3-2.6-1.1-4.6-3.1-5.7-5.7-.3-.7-.2-1.5.3-2Z"/></svg>',
   instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>',
   tiktok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.6a3.6 3.6 0 1 1-3.6-3.6"/><path d="M14 3.2c.6 2.7 2.4 4.4 5.2 4.6"/></svg>',
-  email:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>',
   play:'<svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M7 4v16l13-8z"/></svg>'
 };
 const PROFILE = {
-  whatsapp:{label:"WhatsApp",sub:"+593 99 911 3954",href:()=>"https://wa.me/"+CONTACT.whatsapp},
-  instagram:{label:"Instagram",sub:"@"+CONTACT.instagram,href:()=>"https://www.instagram.com/"+CONTACT.instagram+"/"},
-  tiktok:{label:"TikTok",sub:"@"+CONTACT.tiktok,href:()=>"https://www.tiktok.com/@"+CONTACT.tiktok},
-  email:{label:"Correo",sub:CONTACT.email,href:()=>"mailto:"+CONTACT.email}
+  instagram:{label:()=>"Instagram",sub:"@"+CONTACT.instagram,href:"https://www.instagram.com/"+CONTACT.instagram+"/"},
+  tiktok:{label:()=>"TikTok",sub:"@"+CONTACT.tiktok,href:"https://www.tiktok.com/@"+CONTACT.tiktok}
 };
 const toast = msg => {const t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),3200)};
 const copyText = async txt => {try{await navigator.clipboard.writeText(txt);return true}catch(e){return false}};
 
-/* socials + contact */
-$$("[data-socials]").forEach(el=>el.innerHTML=["instagram","tiktok","whatsapp","email"].map(k=>`<a class="ico" href="${esc(PROFILE[k].href())}" target="_blank" rel="noopener" aria-label="${PROFILE[k].label}">${ICON[k]}</a>`).join(""));
-$("#bigContact").innerHTML=["whatsapp","instagram","tiktok","email"].map(k=>`<a href="${esc(PROFILE[k].href())}" target="_blank" rel="noopener">${ICON[k]}<span>${PROFILE[k].label}<small>${esc(PROFILE[k].sub)}</small></span></a>`).join("");
-$$("[data-mail]").forEach(e=>e.textContent=CONTACT.email);
+/* ---------- static + simple blocks ---------- */
+function renderStatic(){
+  document.documentElement.lang=lang;
+  $$("[data-i18n]").forEach(el=>el.textContent=T(el.dataset.i18n));
+  $$("[data-ph]").forEach(el=>el.placeholder=T(el.dataset.ph));
+  $$("[data-socials]").forEach(el=>el.innerHTML=["instagram","tiktok"].map(k=>`<a class="ico" href="${esc(PROFILE[k].href)}" target="_blank" rel="noopener" aria-label="${esc(PROFILE[k].label())}">${ICON[k]}</a>`).join(""));
+  $("#bigContact").innerHTML=`<a class="bookbig" data-book="gen" href="#" target="_blank" rel="noopener">${ICON.instagram}<span>${esc(T("cBtn"))}<small>${esc(T("aVia"))}</small></span></a>`+["instagram","tiktok"].map(k=>`<a href="${esc(PROFILE[k].href)}" target="_blank" rel="noopener">${ICON[k]}<span>${esc(PROFILE[k].label())}<small>${esc(PROFILE[k].sub)}</small></span></a>`).join("");
+  const w=T("marquee");$("#mq").innerHTML=[...w,...w].map(x=>`<span>${esc(x)} ✦</span>`).join("");
+  $("#tools").innerHTML=TOOLS.map(t=>`<div class="tool"><i style="color:${t[2]};border-color:${t[2]};background:#0e0a1a">${t[0]}</i>${t[1]}</div>`).join("");
+  $$(".lang button").forEach((b,i)=>{const on=b.dataset.lang==lang;b.setAttribute("aria-pressed",on);if(on)$(".lang").style.setProperty("--i",i)});
+}
+let counted=false;
+function renderStats(){
+  $("#stats").innerHTML=STATS.map((s,i)=>`<div class="stat rv ${counted?"in":""}" style="transition-delay:${i*.08}s"><b data-count="${s[0]}" data-suf="${esc(L(s[1]))}">${counted?s[0]+esc(L(s[1])):0}</b><span>${esc(L(s[2]))}</span></div>`).join("");
+}
 
-/* marquee */
-const words=["Reels","TikTok","YouTube Shorts","Motion graphics","Subtítulos animados","Diseño de sonido","Color grading","Branding","Carruseles","Flyers"];
-$("#mq").innerHTML=[...words,...words].map(w=>`<span>${w} ✦</span>`).join("");
-
-/* stats + tools */
-$("#stats").innerHTML=STATS.map((s,i)=>`<div class="stat rv" style="transition-delay:${i*.08}s"><b data-count="${s[0]}" data-suf="${esc(s[1])}">0</b><span>${esc(s[2])}</span></div>`).join("");
-$("#tools").innerHTML=TOOLS.map(t=>`<div class="tool"><i style="color:${t[2]};border-color:${t[2]};background:#0e0a1a">${t[0]}</i>${t[1]}</div>`).join("");
-
-/* portfolio */
-const TABS=[["videos","Reels y Shorts"],["carruseles","Carruseles animados"],["motion","Motion y streaming"],["diseno","Diseño gráfico"]];
-$("#tabs").innerHTML=TABS.map((t,i)=>`<button role="tab" id="tab-${t[0]}" aria-selected="${i==0}" aria-controls="p-${t[0]}" data-tab="${t[0]}">${t[1]}</button>`).join("");
-const vcard=(r,i)=>`<div class="card vcard" tabindex="0" data-g="reels" data-i="${i}"><video muted loop playsinline preload="none" poster="${I}poster_${r.v}.webp" data-src="${V}${r.v}.mp4"></video><span class="play">${ICON.play}</span><div class="cap"><b>${esc(r.t)}</b><small>${esc(r.s)}</small></div></div>`;
-const ccard=(c,i)=>`<div class="card ccard" tabindex="0" data-g="car" data-i="${i}" data-c="${c.id}"><div class="dots">${[1,2,3,4,5].map((n,k)=>`<i class="${k?"":"on"}"></i>`).join("")}</div><video muted playsinline preload="none" poster="${I}poster_${c.id}_1.webp" data-src="${V}${c.id}_1.mp4"></video><span class="play">${ICON.play}</span><div class="cap"><b>${esc(c.t)}</b><small>${esc(c.s)} · pasa el cursor</small></div></div>`;
-const groups=["Todos",...new Set(DESIGN.map(d=>d[2]))];
-$("#panels").innerHTML=`
-<div class="panel on" id="p-videos" role="tabpanel"><div class="rail" data-rail>${REELS.map(vcard).join("")}</div><p class="note">Pasa el cursor para reproducir · clic para verlo con sonido.</p></div>
-<div class="panel" id="p-carruseles" role="tabpanel"><div class="rail" data-rail>${CAROUSELS.map(ccard).join("")}</div><p class="note">Cada lámina es un video en loop. En el visor puedes pasar de lámina en lámina.</p></div>
-<div class="panel" id="p-motion" role="tabpanel">
-  <div class="motion">
-    <div class="card wide" tabindex="0" data-g="motion" data-i="0"><video muted loop playsinline preload="none" poster="${I}poster_promo.webp" data-src="${V}promo.mp4"></video><span class="play">${ICON.play}</span><div class="cap"><b>AIOROS · Paquete visual para streaming</b><small>Overlays animados, escenas, paneles y emotes</small></div></div>
-    <div class="card tall" tabindex="0" data-g="motion" data-i="1"><video muted loop playsinline preload="none" poster="${I}poster_logo.webp" data-src="${V}logo.mp4"></video><span class="play">${ICON.play}</span><div class="cap"><b>Logo animado en After Effects</b><small>Arco, flecha y destello neón</small></div></div>
+/* ---------- portfolio ---------- */
+let curTab="videos",curFilter="all";
+const TABS=[["videos","tabV"],["carruseles","tabC"],["motion","tabM"],["diseno","tabD"]];
+const LISTS={};
+function renderPortfolio(){
+  $("#tabs").innerHTML=TABS.map(t=>`<button role="tab" id="tab-${t[0]}" aria-selected="${t[0]==curTab}" aria-controls="p-${t[0]}" data-tab="${t[0]}">${esc(T(t[1]))}</button>`).join("");
+  const vcard=(r,i)=>`<div class="card vcard" tabindex="0" data-g="reels" data-i="${i}"><video muted loop playsinline preload="none" poster="${I}poster_${r.v}.webp" data-src="${V}${r.v}.mp4"></video><span class="play">${ICON.play}</span><div class="cap"><b>${esc(L(r.t))}</b><small>${esc(L(r.s))}</small></div></div>`;
+  const ccard=(c,i)=>`<div class="card ccard" tabindex="0" data-g="car" data-i="${i}" data-c="${c.id}"><div class="dots">${[0,1,2,3,4].map(k=>`<i class="${k?"":"on"}"></i>`).join("")}</div><video muted playsinline preload="none" poster="${I}poster_${c.id}_1.webp" data-src="${V}${c.id}_1.mp4"></video><span class="play">${ICON.play}</span><div class="cap"><b>${esc(L(c.t))}</b><small>${esc(T("carSub"))} · ${esc(T("hover"))}</small></div></div>`;
+  const on=t=>t==curTab?" on":"";
+  $("#panels").innerHTML=`
+  <div class="panel${on("videos")}" id="p-videos" role="tabpanel"><div class="rail" data-rail>${REELS.map(vcard).join("")}</div><p class="note">${esc(T("noteV"))}</p></div>
+  <div class="panel${on("carruseles")}" id="p-carruseles" role="tabpanel"><div class="rail" data-rail>${CAROUSELS.map(ccard).join("")}</div><p class="note">${esc(T("noteC"))}</p></div>
+  <div class="panel${on("motion")}" id="p-motion" role="tabpanel">
+    <div class="motion">
+      <div class="card wide" tabindex="0" data-g="motion" data-i="0"><video muted loop playsinline preload="none" poster="${I}poster_promo.webp" data-src="${V}promo.mp4"></video><span class="play">${ICON.play}</span><div class="cap"><b>${esc(T("promoT"))}</b><small>${esc(T("promoS"))}</small></div></div>
+      <div class="card tall" tabindex="0" data-g="motion" data-i="1"><video muted loop playsinline preload="none" poster="${I}poster_logo.webp" data-src="${V}logo.mp4"></video><span class="play">${ICON.play}</span><div class="cap"><b>${esc(T("logoT"))}</b><small>${esc(T("logoS"))}</small></div></div>
+    </div>
+    <div class="twitch">
+      <div class="card" tabindex="0" data-g="motion" data-i="2"><img loading="lazy" src="${I}tw_banner.webp" alt="${esc(T("banT"))}"><div class="cap"><b>${esc(T("banT"))}</b><small>Twitch · 1200×480</small></div></div>
+      <div class="card" tabindex="0" data-g="motion" data-i="3"><img loading="lazy" src="${I}tw_offline.webp" alt="${esc(T("offT"))}"><div class="cap"><b>${esc(T("offT"))}</b><small>Twitch · 1920×1080</small></div></div>
+    </div>
+    <div class="panels">${["tw_sobremi","tw_discord","tw_ig","tw_tiktok"].map(p=>`<img loading="lazy" src="${I}${p}.webp" alt="Twitch panel">`).join("")}</div>
   </div>
-  <div class="twitch">
-    <div class="card" tabindex="0" data-g="motion" data-i="2"><img loading="lazy" src="${I}tw_banner.webp" alt="Banner de Twitch AIOROS"><div class="cap"><b>Banner de perfil</b><small>Twitch · 1200×480</small></div></div>
-    <div class="card" tabindex="0" data-g="motion" data-i="3"><img loading="lazy" src="${I}tw_offline.webp" alt="Pantalla sin conexión"><div class="cap"><b>Pantalla sin conexión</b><small>Twitch · 1920×1080</small></div></div>
-  </div>
-  <div class="panels">${["tw_sobremi","tw_discord","tw_ig","tw_tiktok"].map(p=>`<img loading="lazy" src="${I}${p}.webp" alt="Panel de Twitch">`).join("")}</div>
-</div>
-<div class="panel" id="p-diseno" role="tabpanel"><div class="chips" id="dchips">${groups.map((g,i)=>`<button class="${i?"":"on"}" data-f="${esc(g)}">${esc(g)}</button>`).join("")}</div><div class="masonry" id="masonry"></div></div>`;
-const LISTS={
-  reels:REELS.map(r=>({type:"video",src:V+r.v+".mp4",poster:I+"poster_"+r.v+".webp",t:r.t,s:r.s})),
-  motion:[{type:"video",src:V+"promo.mp4",t:"AIOROS · Paquete visual para streaming",s:"Motion y streaming"},{type:"video",src:V+"logo.mp4",t:"Logo animado en After Effects",s:"Motion"},{type:"img",src:I+"tw_banner.webp",t:"Banner de perfil",s:"Twitch"},{type:"img",src:I+"tw_offline.webp",t:"Pantalla sin conexión",s:"Twitch"}],
-  design:[]
-};
-CAROUSELS.forEach(c=>{LISTS["car_"+c.id]=[1,2,3,4,5].map(n=>({type:"video",src:V+c.id+"_"+n+".mp4",t:c.t,s:"Lámina "+n+" de 5",loop:true}))});
-const drawDesign=f=>{const items=DESIGN.filter(d=>f=="Todos"||d[2]==f);LISTS.design=items.map(d=>({type:"img",src:I+d[0]+".webp",t:d[1],s:d[2]}));
-  $("#masonry").innerHTML=items.map((d,i)=>`<div class="card" tabindex="0" data-g="design" data-i="${i}" style="animation-delay:${Math.min(i,12)*.04}s"><img loading="lazy" src="${I}${d[0]}.webp" alt="${esc(d[1])}"><div class="cap"><b>${esc(d[1])}</b><small>${esc(d[2])}</small></div></div>`).join("")};
-drawDesign("Todos");
-$("#dchips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$("#dchips button").forEach(x=>x.classList.toggle("on",x==b));drawDesign(b.dataset.f)});
-let curTab="videos";
+  <div class="panel${on("diseno")}" id="p-diseno" role="tabpanel"><div class="chips" id="dchips">${["all",...Object.keys(DGROUPS)].map(g=>`<button class="${g==curFilter?"on":""}" data-f="${g}">${esc(g=="all"?T("all"):L(DGROUPS[g]))}</button>`).join("")}</div><div class="masonry" id="masonry"></div></div>`;
+  LISTS.reels=REELS.map(r=>({type:"video",src:V+r.v+".mp4",t:L(r.t),s:L(r.s)}));
+  LISTS.motion=[{type:"video",src:V+"promo.mp4",t:T("promoT"),s:T("promoS")},{type:"video",src:V+"logo.mp4",t:T("logoT"),s:T("logoS")},{type:"img",src:I+"tw_banner.webp",t:T("banT"),s:"Twitch"},{type:"img",src:I+"tw_offline.webp",t:T("offT"),s:"Twitch"}];
+  CAROUSELS.forEach(c=>{LISTS["car_"+c.id]=[1,2,3,4,5].map(n=>({type:"video",src:V+c.id+"_"+n+".mp4",t:L(c.t),s:T("slide").replace("{n}",n),loop:true}))});
+  drawDesign();
+  $("#railnav").style.visibility=(curTab=="videos"||curTab=="carruseles")?"visible":"hidden";
+}
+function drawDesign(){const items=DESIGN.filter(d=>curFilter=="all"||d[2]==curFilter);
+  LISTS.design=items.map(d=>({type:"img",src:I+d[0]+".webp",t:L(d[1]),s:L(DGROUPS[d[2]])}));
+  $("#masonry").innerHTML=items.map((d,i)=>`<div class="card" tabindex="0" data-g="design" data-i="${i}" style="animation-delay:${Math.min(i,12)*.04}s"><img loading="lazy" src="${I}${d[0]}.webp" alt="${esc(L(d[1]))}"><div class="cap"><b>${esc(L(d[1]))}</b><small>${esc(L(DGROUPS[d[2]]))}</small></div></div>`).join("")}
+$("#panels").addEventListener("click",e=>{const b=e.target.closest("#dchips button");if(!b)return;curFilter=b.dataset.f;$$("#dchips button").forEach(x=>x.classList.toggle("on",x==b));drawDesign()});
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;curTab=b.dataset.tab;$$("#tabs button").forEach(x=>x.setAttribute("aria-selected",x==b));$$(".panel").forEach(p=>p.classList.toggle("on",p.id=="p-"+curTab));$("#railnav").style.visibility=(curTab=="videos"||curTab=="carruseles")?"visible":"hidden"});
 $("#railnav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const r=$(".panel.on [data-rail]");if(r)r.scrollBy({left:+b.dataset.dir*r.clientWidth*.8,behavior:"smooth"})});
 
-/* hover play + carousel cycling */
 const loadV=v=>{if(v&&!v.src&&v.dataset.src){v.src=v.dataset.src}};
 const portfolio=$("#trabajos");
 portfolio.addEventListener("pointerover",e=>{const c=e.target.closest(".card");if(!c||c.contains(e.relatedTarget))return;const v=c.querySelector("video");if(!v)return;
   if(c.dataset.c){startCycle(c)}else{loadV(v);v.play().catch(()=>{})}});
 portfolio.addEventListener("pointerout",e=>{const c=e.target.closest(".card");if(!c||c.contains(e.relatedTarget))return;const v=c.querySelector("video");if(!v)return;
   if(c.dataset.c){stopCycle(c)}else v.pause()});
-function startCycle(c){const v=c.querySelector("video");let n=+(c.dataset.n||1);const show=()=>{v.src=V+c.dataset.c+"_"+n+".mp4";v.play().catch(()=>{});c.querySelectorAll(".dots i").forEach((d,k)=>d.classList.toggle("on",k==n-1))};show();c._t=setInterval(()=>{n=n%5+1;c.dataset.n=n;show()},3200)}
+function startCycle(c){const v=c.querySelector("video");let n=+(c.dataset.n||1);const show=()=>{v.src=V+c.dataset.c+"_"+n+".mp4";v.play().catch(()=>{});c.querySelectorAll(".dots i").forEach((d,k)=>d.classList.toggle("on",k==n-1))};show();clearInterval(c._t);c._t=setInterval(()=>{n=n%5+1;c.dataset.n=n;show()},3200)}
 function stopCycle(c){clearInterval(c._t);c.querySelector("video").pause()}
 
 /* lightbox */
@@ -620,7 +827,7 @@ const lbShow=()=>{const it=lbList[lbI];$("#lbT").innerHTML=`${esc(it.t)}<small>$
 const lbOpen=(list,i)=>{lbList=list;lbI=i;lbShow();$("#lb").classList.add("on");document.body.style.overflow="hidden";$("#lbX").focus()};
 const lbClose=()=>{$("#lb").classList.remove("on");$("#lbM").innerHTML="";document.body.style.overflow=""};
 const lbGo=d=>{lbI=(lbI+d+lbList.length)%lbList.length;lbShow()};
-portfolio.addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;const g=c.dataset.g;const list=g=="car"?LISTS["car_"+c.dataset.c]:LISTS[g=="design"?"design":g];
+portfolio.addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;const g=c.dataset.g;const list=g=="car"?LISTS["car_"+c.dataset.c]:LISTS[g];
   if(c.dataset.c)stopCycle(c);else{const v=c.querySelector("video");if(v)v.pause()}
   lbOpen(list,g=="car"?(+(c.dataset.n||1)-1):+c.dataset.i)});
 portfolio.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.classList.contains("card"))e.target.click()});
@@ -630,79 +837,67 @@ document.addEventListener("keydown",e=>{if(!$("#lb").classList.contains("on")){
   if((e.key=="ArrowRight"||e.key=="ArrowLeft")&&e.target.closest&&e.target.closest("[data-rail]")){const r=e.target.closest("[data-rail]");r.scrollBy({left:(e.key=="ArrowRight"?1:-1)*r.clientWidth*.8,behavior:"smooth"})}return}
   if(e.key=="Escape")lbClose();if(e.key=="ArrowRight")lbGo(1);if(e.key=="ArrowLeft")lbGo(-1)});
 
-/* pricing */
-const state={pkg:"standard",qty:1,extras:new Set()};
+/* ---------- pricing ---------- */
 const yes='<span class="yes">✓</span>',no='<span class="no">—</span>';
-$("#plans").innerHTML=PACKAGES.map((p,i)=>`<article class="plan rv" data-p="${p.id}" style="transition-delay:${i*.1}s" tabindex="0">
-  ${p.badge?`<span class="tag badge">${esc(p.badge)}</span>`:""}
-  <h3>${esc(p.name)}</h3><div class="kind">${esc(p.kind)}</div>
-  <div class="price">${money(p.price)}</div><p>${esc(p.desc)}</p>
-  <ul class="feat">${Object.keys(FEAT_LABELS).map(k=>`<li><span>${FEAT_LABELS[k]}</span>${p.feats[k]?yes:no}</li>`).join("")}
-  <li><span>Material que envías</span><span>hasta ${p.footage} min</span></li><li><span>Duración por video</span><span>hasta ${p.runtime} min</span></li>
-  <li><span>Revisiones</span><span>${p.revisions}</span></li><li><span>Entrega</span><span>${p.days} días</span></li></ul>
-  <span class="btn">${"Elegir " + esc(p.name)}</span></article>`).join("");
-const pick=id=>{if(state.pkg!=id){state.pkg=id;state.extras.clear()}render(true)};
-$("#plans").addEventListener("click",e=>{const p=e.target.closest(".plan");if(!p)return;pick(p.dataset.p);if(e.target.closest(".btn"))$("#builder").scrollIntoView({behavior:"smooth",block:"start"})});
-$("#plans").addEventListener("keydown",e=>{if(e.key=="Enter"){const p=e.target.closest(".plan");if(p)pick(p.dataset.p)}});
+const BOOK_URL=()=>"https://www.instagram.com/"+CONTACT.instagram+"/";
+function renderPlans(){
+  $("#plans").innerHTML=PACKAGES.map((p,i)=>`<article class="plan rv in ${p.badge?"sel":""}" data-p="${p.id}" style="transition-delay:${i*.1}s">
+  ${p.badge?`<span class="tag badge">${esc(L(p.badge))}</span>`:""}
+  <h3>${esc(L(p.name))}</h3><div class="kind">${esc(L(p.kind))}</div>
+  <div class="price">${money(p.price)}</div><p>${esc(L(p.desc))}</p>
+  <ul class="feat">${Object.keys(FEAT_LABELS).map(k=>`<li><span>${esc(L(FEAT_LABELS[k]))}</span>${p.feats[k]?yes:no}</li>`).join("")}
+  <li><span>${esc(T("footage"))}</span><span>${esc(T("upTo"))} ${p.footage} min</span></li><li><span>${esc(T("runtime"))}</span><span>${esc(T("upTo"))} ${p.runtime} min</span></li>
+  <li><span>${esc(T("revisions"))}</span><span>${p.revisions}</span></li><li><span>${esc(T("delivery"))}</span><span>${nDays(p.days)}</span></li></ul>
+  <details class="pex"><summary>${esc(T("extrasOpt"))} (${p.extras.length})<i></i></summary><ul>${p.extras.map(x=>`<li><span>${esc(L(x.name))}${x.plusDay?` <em>${esc(T("plusDay"))}</em>`:""}</span><span>+${money(x.price)}</span></li>`).join("")}</ul></details></article>`).join("");
+}
 $("#plans").addEventListener("pointermove",e=>{const p=e.target.closest(".plan");if(!p||matchMedia("(hover:none)").matches)return;const r=p.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;p.style.transform=`${p.classList.contains("sel")?"translateY(-8px) ":""}rotateY(${x*6}deg) rotateX(${-y*6}deg)`});
 $("#plans").addEventListener("pointerout",e=>{const p=e.target.closest(".plan");if(p&&!p.contains(e.relatedTarget))p.style.transform=""});
-const cur=()=>PACKAGES.find(p=>p.id==state.pkg);
-const calc=()=>{const p=cur();const ex=p.extras.filter(x=>state.extras.has(x.id));const unit=p.price+ex.reduce((a,x)=>a+x.price,0);
-  let days=p.days;const f=ex.find(x=>x.fastDays);if(f)days=f.fastDays;days+=ex.reduce((a,x)=>a+(x.plusDay||0),0);return{p,ex,unit,total:unit*state.qty,days}};
-let shown=0;
-const tween=to=>{const from=shown,t0=performance.now();cancelAnimationFrame(tween.r);const step=t=>{const k=Math.min(1,(t-t0)/500),e=1-Math.pow(1-k,3);shown=Math.round(from+(to-from)*e);$("#total").textContent=money(shown);if(k<1)tween.r=requestAnimationFrame(step)};tween.r=requestAnimationFrame(step)};
-function render(newPkg){const {p,ex,total,days}=calc();
-  $$(".plan").forEach(el=>{el.classList.toggle("sel",el.dataset.p==p.id);el.style.transform=""});
-  $("#bName").textContent=p.name;
-  if(newPkg!==false)$("#extras").innerHTML=p.extras.map((x,i)=>`<label class="extra ${state.extras.has(x.id)?"on":""}" style="animation-delay:${i*.07}s"><input type="checkbox" value="${x.id}" ${state.extras.has(x.id)?"checked":""}><div><b>${esc(x.name)}</b><small>${esc(x.desc)}${x.plusDay?" · +1 día":""}</small></div><span class="amt">+${money(x.price)}</span></label>`).join("");
-  $$("#extras .extra").forEach(l=>l.classList.toggle("on",l.querySelector("input").checked));
-  $("#qty").textContent=state.qty;
-  $("#lines").innerHTML=`<li><span>${esc(p.name)} · ${esc(p.kind)}</span><span>${money(p.price)}</span></li>`+ex.map(x=>`<li><span>${esc(x.name)}</span><span>+${money(x.price)}</span></li>`).join("")+(state.qty>1?`<li><span>× ${state.qty} paquetes</span><span></span></li>`:"");
-  tween(total);$("#eta").textContent=`Entrega estimada: ${days} ${days==1?"día":"días"}`;updateLinks()}
-$("#extras").addEventListener("change",e=>{const v=e.target.value;e.target.checked?state.extras.add(v):state.extras.delete(v);render(false)});
-$("#qMinus").onclick=()=>{state.qty=Math.max(1,state.qty-1);render(false)};
-$("#qPlus").onclick=()=>{state.qty=Math.min(10,state.qty+1);render(false)};
-["#fName","#fBrand","#fIdea"].forEach(s=>$(s).addEventListener("input",()=>updateLinks()));
-let summaryText="";
-function orderSummary(){const {p,ex,total,days}=calc();const n=$("#fName").value.trim(),b=$("#fBrand").value.trim(),idea=$("#fIdea").value.trim();
-  return ["Hola Leonardo, quiero apartar una orden:","",`Paquete: ${p.name} (${p.kind}) — ${money(p.price)}`,...(ex.length?["Extras:",...ex.map(x=>`  • ${x.name} — +${money(x.price)}`)]:["Extras: ninguno"]),`Cantidad: ${state.qty}`,`Total: ${money(total)}`,`Entrega estimada: ${days} ${days==1?"día":"días"}`,"",n?`Nombre: ${n}`:"",b?`Marca/negocio: ${b}`:"",idea?`Idea: ${idea}`:""].filter((l,i,a)=>l!==""||a[i-1]!=="").join("\n").trim()}
-let pendingPlan=null;
-const orderLink=(k,txt)=>({whatsapp:"https://wa.me/"+CONTACT.whatsapp+"?text="+encodeURIComponent(txt),instagram:"https://ig.me/m/"+CONTACT.instagram,tiktok:"https://www.tiktok.com/@"+CONTACT.tiktok,email:"mailto:"+CONTACT.email+"?subject="+encodeURIComponent("Nueva orden · "+txt.split("\n")[2].replace("Paquete: ","").replace("Plan: ",""))+"&body="+encodeURIComponent(txt)}[k]);
-const chHTML=keys=>keys.map(k=>`<a data-ch="${k}" target="_blank" rel="noopener" href="#">${ICON[k]}${PROFILE[k].label}</a>`).join("");
-$("#orderCh").innerHTML=chHTML(["whatsapp","instagram","email","tiktok"]);
-function updateLinks(){summaryText=orderSummary();$$("#orderCh a").forEach(a=>a.href=orderLink(a.dataset.ch,summaryText))}
-$("#orderCh").addEventListener("click",async e=>{const a=e.target.closest("a");if(!a)return;const ok=await copyText(summaryText);
-  if(a.dataset.ch=="instagram"||a.dataset.ch=="tiktok")toast(ok?"Resumen copiado: pégalo en el chat ✦":"Abre el chat y envíame tu paquete elegido");
-  else if(a.dataset.ch=="email")toast("Si no se abre tu correo, escríbeme a "+CONTACT.email);});
-$("#copyBtn").onclick=async()=>toast(await copyText(summaryText)?"Resumen copiado ✦":"No se pudo copiar, selecciónalo manualmente");
-render(true);
 
-/* monthly */
-$("#mgrid").innerHTML=MONTHLY.map((m,i)=>{const pct=Math.round((1-m.now/m.was)*100);return `<div class="mcard rv ${m.hot?"hot":""}" style="transition-delay:${i*.1}s"><span class="tag off">−${pct}% · ahorras ${money(m.was-m.now)}</span><div>
-  <h3>${esc(m.name)}</h3><div class="who">${esc(m.who)}</div><div class="was">${money(m.was)}</div><div class="now">${money(m.now)} <small>/mes</small></div>
-  <div class="per">${m.pieces} piezas · <b>${money(Math.round(m.now/m.pieces))}</b> por pieza</div>
-  <ul>${m.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
-  <span class="rk">Reservar este plan por:</span><div class="channels" data-m="${i}">${chHTML(["whatsapp","instagram","email","tiktok"])}</div></div></div>`}).join("");
-const planText=m=>["Hola Leonardo, quiero apartar un plan mensual:","",`Plan: ${m.name}`,`${m.pieces} piezas al mes`,`Precio: ${money(m.now)}/mes (antes ${money(m.was)})`].join("\n");
-$$("#mgrid .channels").forEach(c=>{const m=MONTHLY[+c.dataset.m];const txt=planText(m);c.querySelectorAll("a").forEach(a=>a.href=orderLink(a.dataset.ch,txt));
-  c.addEventListener("click",async e=>{const a=e.target.closest("a");if(!a)return;const ok=await copyText(txt);if(a.dataset.ch=="instagram"||a.dataset.ch=="tiktok")toast(ok?"Plan copiado: pégalo en el chat ✦":"Abre el chat y dime qué plan quieres")})});
+/* agendar: cada botón [data-book] abre tu DM de Instagram y copia un mensaje listo */
+const bookMsg=a=>{const k=a.dataset.book;return k=="pkg"?T("msgPkg").replace("{x}",a.dataset.x):k=="plan"?T("msgPlan").replace("{x}",a.dataset.x):T("msgGen")};
+function updateBookLinks(){$$("[data-book]").forEach(a=>a.href=BOOK_URL());$$("[data-prof]").forEach(a=>{const k=a.dataset.prof;a.href=PROFILE[k].href;a.innerHTML=`${ICON[k]}<span>${esc(PROFILE[k].label())}</span>`})}
+document.addEventListener("click",async e=>{const a=e.target.closest("[data-book]");if(!a)return;const ok=await copyText(bookMsg(a));toast(ok?T("tBook"):T("tBookNo"))});
 
-/* steps + faq */
-$("#steps").insertAdjacentHTML("beforeend",STEPS.map((s,i)=>`<div class="stepc rv" style="transition-delay:${i*.15}s"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#d9ccff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${s[2]}"/></svg></div><h3>${s[0]}</h3><p>${esc(s[1])}</p></div>`).join(""));
-$("#faqList").innerHTML=FAQ.map((f,i)=>`<details ${i?"":"open"}><summary>${esc(f[0])}<i></i></summary><div class="ans">${esc(f[1])}</div></details>`).join("");
+/* ---------- monthly ---------- */
+function renderMonthly(){
+  $("#mgrid").innerHTML=MONTHLY.map((m,i)=>{const pct=Math.round((1-m.now/m.was)*100);return `<div class="mcard rv in ${m.hot?"hot":""}"><span class="tag off">−${pct}% · ${esc(T("save"))} ${money(m.was-m.now)}</span><div>
+  <h3>${esc(L(m.name))}</h3><div class="who">${esc(L(m.who))}</div><div class="was">${money(m.was)}</div><div class="now">${money(m.now)} <small>${esc(T("perMonth"))}</small></div>
+  <div class="per">${m.pieces} ${esc(T("pieces"))} · <b>${money(Math.round(m.now/m.pieces))}</b> ${esc(T("perPiece"))}</div>
+  <ul>${L(m.items).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`}).join("");
+}
+
+/* ---------- steps + faq ---------- */
+function renderSteps(){
+  $$("#steps .stepc").forEach(x=>x.remove());
+  $("#steps").insertAdjacentHTML("beforeend",STEPS.map((s,i)=>`<div class="stepc rv in" style="transition-delay:${i*.15}s"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#d9ccff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${s[2]}"/></svg></div><h3>${esc(L(s[0]))}</h3><p>${esc(L(s[1]))}</p></div>`).join(""));
+  const open=$$("#faqList details").findIndex(d=>d.open);
+  $("#faqList").innerHTML=FAQ.map((f,i)=>`<details ${i==(open<0?0:open)?"open":""}><summary>${esc(L(f[0]))}<i></i></summary><div class="ans">${esc(L(f[1]))}</div></details>`).join("");
+}
 $("#faqList").addEventListener("toggle",e=>{if(e.target.open)$$("#faqList details").forEach(d=>{if(d!=e.target)d.open=false})},true);
 
-/* reveal, counters, nav, glow, ripple, intro */
+/* ---------- language ---------- */
+function renderAll(){renderStatic();renderStats();renderPortfolio();renderPlans();renderMonthly();renderSteps();updateBookLinks()}
+$(".lang").addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(!b||b.dataset.lang==lang)return;
+  lang=b.dataset.lang;try{localStorage.setItem("lm_lang",lang)}catch(err){}
+  document.body.classList.remove("swapping");void document.body.offsetWidth;document.body.classList.add("swapping");
+  renderAll();watch();setTimeout(()=>document.body.classList.remove("swapping"),600)});
+
+/* ---------- motion helpers ---------- */
 const countUp=el=>{const to=+el.dataset.count,suf=el.dataset.suf,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(to*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;en.target.classList.add("in");const c=en.target.querySelector("[data-count]");if(c)countUp(c);io.unobserve(en.target)}),{threshold:.15});
-const watch=()=>$$(".rv:not(.in),.steps").forEach(el=>io.observe(el));watch();
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;en.target.classList.add("in");const c=en.target.querySelector("[data-count]");if(c&&!counted){countUp(c);if(en.target.matches(".stat:last-child"))counted=true}io.unobserve(en.target)}),{threshold:.15});
+function watch(){$$(".rv:not(.in),.steps:not(.in)").forEach(el=>io.observe(el))}
+
+renderAll();
+/* first load: let plans, monthly and steps reveal on scroll */
+$$("#plans .plan,#mgrid .mcard,#steps .stepc").forEach(el=>el.classList.remove("in"));
+watch();
+
 const nav=$("#nav");addEventListener("scroll",()=>nav.classList.toggle("solid",scrollY>30),{passive:true});
 const glow=$("#cursorGlow");if(matchMedia("(hover:hover)").matches){addEventListener("pointermove",e=>{glow.style.opacity=1;glow.style.left=e.clientX+"px";glow.style.top=e.clientY+"px"},{passive:true})}
 document.addEventListener("click",e=>{const b=e.target.closest(".btn");if(!b)return;const r=b.getBoundingClientRect(),s=document.createElement("span");const d=Math.max(r.width,r.height);s.className="rip";s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650)});
-const stage=$(".stage");if(matchMedia("(hover:hover)").matches)$(".hero").addEventListener("pointermove",e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$(".bow").style.translate=`${x*-26}px ${y*-20}px`;$(".phone").style.translate=`${x*14}px ${y*10}px`});
+if(matchMedia("(hover:hover)").matches)$(".hero").addEventListener("pointermove",e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$(".bow").style.translate=`${x*-26}px ${y*-20}px`;$(".phone").style.translate=`${x*14}px ${y*10}px`});
 setTimeout(()=>$("#intro").classList.add("off"),1500);
-/* auto-play reels on phones when visible */
-if(matchMedia("(hover:none)").matches){const vio=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting){loadV(v);v.play().catch(()=>{})}else v.pause()}),{threshold:.6});$$(".vcard video").forEach(v=>vio.observe(v))}
+if(matchMedia("(hover:none)").matches){const vio=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting){loadV(v);v.play().catch(()=>{})}else v.pause()}),{threshold:.6});const obsV=()=>$$(".vcard video").forEach(v=>vio.observe(v));obsV();$(".lang").addEventListener("click",()=>setTimeout(obsV,50))}
 }
 </script>
 </body>
